@@ -79,16 +79,18 @@ export class GeneratedSongsComponent implements OnInit, OnDestroy {
   }
 
   fetchSongs(data: any): void {
-    var id=-1;
+    var id=0;
     this.GS.generate(data).subscribe({
       next: (data: Song[]) => {
         this.TestList = data.map(song => {
           const updatedSong = {
             ...song,
-            Path: song.url,
+            db_id: song.id,
+            artist_id: song.artist_id,
+            path: song.url,
             artist: song.nickname,
             title: song.name,
-            img: song.cover,
+            img: song.cover || 'assets/img/default-cover.svg',
             id:id++
           };
           return updatedSong;
@@ -128,10 +130,12 @@ export class GeneratedSongsComponent implements OnInit, OnDestroy {
     const currentSong = new Song();
     currentSong.id = song.id;
     currentSong.title = song.title;
-    currentSong.path = song.Path;
+    currentSong.path = song.path;
     currentSong.artist = song.artist;
-    currentSong.img=song.img;
-    this.musicPlayerService.setSong(currentSong)
+    currentSong.img = song.img;
+    (currentSong as any).db_id = song.db_id;
+    (currentSong as any).artist_id = song.artist_id;
+    this.musicPlayerService.setSong(currentSong);
   }
 
 

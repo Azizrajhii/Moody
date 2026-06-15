@@ -1,10 +1,7 @@
-import { NgClass, NgFor, NgIf } from '@angular/common';
-import { compileNgModule } from '@angular/compiler';
-import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, NgForm, NgModel, ReactiveFormsModule, Validators } from '@angular/forms';
+import { NgClass, NgFor, NgIf, isPlatformBrowser } from '@angular/common';
+import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID, Renderer2 } from '@angular/core';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Event as RouterEvent, NavigationEnd, Router, RouterLink } from '@angular/router';
-import { AnyTxtRecord } from 'dns';
-import { stat } from 'fs';
 import { MusicPlayerServiceService } from '../services/music-player-service.service';
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
@@ -35,8 +32,8 @@ export class TrendingListComponent implements OnInit, OnDestroy {
   showDiv = false;
 
   //select and create song
-  AllSongs = document.getElementsByClassName("card");
-  song = new Audio();
+  AllSongs: HTMLCollectionOf<Element> | null = null;
+  song: HTMLAudioElement | null = null;
   currentSongIndex: number = -1;
 
   //initialisation of music volume
@@ -48,17 +45,21 @@ export class TrendingListComponent implements OnInit, OnDestroy {
 
 
 
+  private isBrowser: boolean;
+
   constructor(private musicPlayerService: MusicPlayerServiceService, 
               private authService: AuthentificationService, 
               private renderer: Renderer2, 
               private router: Router, 
               private artiste: ArtistCheckService,
-              private GS:GeneratedsongsService) {
+              private GS:GeneratedsongsService,
+              @Inject(PLATFORM_ID) private platformId: Object) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
     this.songList1.forEach((song, index) => song.id = index.toString());
     this.router.events.pipe(
       filter((event: RouterEvent): event is NavigationEnd => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
-      if (event.url === '/upload-form') {
+      if (event.url === '/upload-form' && this.isBrowser) {
         window.location.reload();
       }
     });
@@ -98,23 +99,27 @@ export class TrendingListComponent implements OnInit, OnDestroy {
 
 
   fetchSongs(): void {
-    var id=-1;
+    var id=0;
     this.GS.trending().subscribe({
       next: (data: Song[]) => {
+        console.log('Raw API response:', data); // DEBUG
         this.TestList = data.map(song => {
           // Create a new object with updated properties
           const updatedSong = {
             ...song,
-            Path: song.url,  // Ensure that the path property is correctly set
+            db_id: song.id,
+            artist_id: song.artist_id,
+            path: song.url,  // API returns 'url', we map to 'path'
             artist: song.nickname,
             title: song.name,
-            img: song.cover,
+            img: song.cover || 'assets/img/default-cover.svg',
             id:id++
           };
-  
+          console.log('Transformed song:', updatedSong); // DEBUG
           return updatedSong;
         });
         this.songList1 = JSON.parse(JSON.stringify(this.TestList));
+        console.log('Final songList1:', this.songList1); // DEBUG
       },
       error: (error: any) => console.error('Error retrieving the songs:', error)
     });
@@ -135,19 +140,22 @@ export class TrendingListComponent implements OnInit, OnDestroy {
 
   //if there is a played song keep the play button for all  the other songs
   MouseHover(song: any) {
+    if (!this.isBrowser) return;
     if (song.id == this.currentSong.id) {
-      const iconElement = document.getElementById(song.id)?.children[0];
-      if (iconElement) {
-        iconElement.className = this.isPuased ? "fa-solid fa-play" : "fa-solid fa-pause";
+      const icon = document.getElementById(String(song.id))?.querySelector('i');
+      if (icon) {
+        icon.className = this.isPuased ? 'fa-solid fa-play' : 'fa-solid fa-pause';
       }
     }
   }
 
   //if there is a played song keep the pause button for all  the other songs
   MouseLeave(index: number) {
-    var iconElement = Array.from(this.AllSongs)[index].children[2].children[0];
-    if (iconElement) {
-      iconElement.className = "fa-solid fa-play";
+    if (!this.isBrowser) return;
+    const playBtn = document.getElementById(String(this.songList1[index]?.id));
+    const icon = playBtn?.querySelector('i');
+    if (icon) {
+      icon.className = 'fa-solid fa-play';
     }
   }
 
@@ -156,10 +164,12 @@ export class TrendingListComponent implements OnInit, OnDestroy {
     const currentSong = new Song();
     currentSong.id = song.id;
     currentSong.title = song.title;
-    currentSong.path = song.Path;
+    currentSong.path = song.path;
     currentSong.artist = song.artist;
     currentSong.img = song.img;
-    this.musicPlayerService.setSong(currentSong)
+    (currentSong as any).db_id = song.db_id;
+    (currentSong as any).artist_id = song.artist_id;
+    this.musicPlayerService.setSong(currentSong);
   }
 
 
@@ -189,23 +199,23 @@ export class TrendingListComponent implements OnInit, OnDestroy {
 
 
         //custom
-        const popup = document.querySelector('.swal2-popup');
+        const popup = this.isBrowser ? document.querySelector('.swal2-popup') : null;
         if (popup) {
           this.renderer.setStyle(popup, 'background-color', 'white');
         }
 
-        const confirmButton = document.querySelector('.swal2-confirm');
+        const confirmButton = this.isBrowser ? document.querySelector('.swal2-confirm') : null;
         if (confirmButton) {
           confirmButton.setAttribute('style', 'color: black !important; background-color: #FFD700 !important; border: none !important; text-decoration: none !important; border-radius: 50px !important;');
         }
 
 
-        const cancelButton = document.querySelector('.swal2-cancel');
+        const cancelButton = this.isBrowser ? document.querySelector('.swal2-cancel') : null;
         if (cancelButton) {
-          cancelButton.setAttribute('style', 'color: white !important; background-color: black !important; border: none !important; border-radius: 50px !important; text-decoration: none !important');
+          cancelButton.setAttribute('style', 'color: black !important; background-color: #FFD700 !important; border: none !important; text-decoration: none !important; border-radius: 50px !important;');
         }
 
-        const text = document.querySelector('.swal2-popup .swal2-content');
+        const text = this.isBrowser ? document.querySelector('.swal2-popup .swal2-content') : null;
         if (text) {
           text.setAttribute('style', 'color: black !important;');
         }

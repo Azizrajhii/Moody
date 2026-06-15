@@ -1,9 +1,10 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Song } from '../model/song';
 import { MusicPlayerServiceService } from '../services/music-player-service.service';
 import { Subject, takeUntil } from 'rxjs';
 import { NgClass, NgFor, NgIf } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
+import { LikeFollowService } from '../services/like-follow.service';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -17,88 +18,106 @@ export class MusicBarComponent implements OnInit, OnDestroy {
   currentSong: Song = new Song();
   $destroy: Subject<void> = new Subject();
   volume: number = 0.5;
-  audio: any = undefined;
+  audio: HTMLAudioElement | null = null;
   isFollowing: boolean = false;
+  private isBrowser: boolean;
   ar: any;
   showHeartIcon = true;
   hideHeartIcon = true;
 
-  constructor(private musicPlayerService: MusicPlayerServiceService, private http: HttpClient) {
-
+  constructor(
+    private musicPlayerService: MusicPlayerServiceService,
+    private likeFollowService: LikeFollowService,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
   ngOnInit(): void {
     this.ar = this.currentSong.artist;
-    this.musicPlayerService.getSong()
-      .pipe(
-        takeUntil(this.$destroy)
-      )
-      .subscribe((song) => {
-        if (song.path == "") return;
-        if (!this.audio) this.audio = new Audio(this.currentSong.path);
-        if (this.currentSong.id == song.id) {
-          if (this.audio.paused) this.audio.play();
-          else this.audio.pause();
-          this.musicPlayerService.setIsPaused(this.audio.paused)
-          return;
-        }
-        this.currentSong = song;
-        this.audio.src = this.currentSong.path;
-        this.audio.play();
-        this.musicPlayerService.setIsPaused(this.audio.paused);
-        this.checkFollowStatus();
-        this.checkLikeStatus();
-      })
+    if (this.isBrowser) {
+      this.audio = new Audio();
+      this.musicPlayerService.getSong()
+        .pipe(
+          takeUntil(this.$destroy)
+        )
+        .subscribe((song) => {
+          console.log('Song received:', song); // DEBUG
+          console.log('Song path:', song.path); // DEBUG
+          if (song.path == "") {
+            console.log('No path, returning'); // DEBUG
+            return;
+          }
+          if (!this.audio) this.audio = new Audio(this.currentSong.path);
+          if (this.currentSong.id == song.id) {
+            if (this.audio.paused) this.audio.play();
+            else this.audio.pause();
+            this.musicPlayerService.setIsPaused(this.audio.paused)
+            return;
+          }
+          this.currentSong = song;
+          console.log('Setting audio src to:', this.currentSong.path); // DEBUG
+          this.audio.src = this.currentSong.path;
+          // attach event listeners for play tracking
+          this.audio.onplay = () => {
+            this.musicPlayerService.recordPlay(this.currentSong, false, 0);
+          };
+          this.audio.onended = () => {
+            const dur = this.audio ? Math.floor(this.audio.duration || 0) : 0;
+            this.musicPlayerService.recordPlay(this.currentSong, true, dur);
+          };
+          this.audio.play();
+          this.musicPlayerService.setIsPaused(this.audio.paused);
+          this.checkFollowStatus();
+          this.checkLikeStatus();
+        })
 
-    this.musicPlayerService.getIsPaused()
-      .pipe(
-        takeUntil(this.$destroy)
-      )
-      .subscribe((value) => {
-        this.changeIcon()
-      })
+      this.musicPlayerService.getIsPaused()
+        .pipe(
+          takeUntil(this.$destroy)
+        )
+        .subscribe(() => {
+          this.changeIcon()
+        })
+    }
   }
 
   checkFollowStatus(): void {
-    var username = this.musicPlayerService.getUsername();
-    var artist = this.currentSong.artist;
-    this.http.post<{ isFollowing: boolean }>('http://localhost/Moody/php/checkF.php', {
-      username: username,
-      nickname: artist
-    }).subscribe({
+    const artistId = (this.currentSong as any).artist_id;
+    if (!artistId) {
+      this.isFollowing = false;
+      return;
+    }
+    this.likeFollowService.followStatus(artistId).subscribe({
       next: (response) => {
-        console.log('Follow status:', response.isFollowing);
-        this.isFollowing = response.isFollowing;
+        console.log('Follow status:', response.following);
+        this.isFollowing = response.following;
       },
       error: (error) => {
         console.error('Failed to check follow status', error);
-        this.isFollowing = false; // Assume not following if there's an error
+        this.isFollowing = false;
       }
     });
   }
 
   FollowC(): void {
-    var action = this.isFollowing ? 'unfollow' : 'follow';
-    var username = this.musicPlayerService.getUsername();
-    var artist = this.currentSong.artist;
-    const data = {
-      nickname: artist,
-      action: action,
-      username: username
-    };
-    this.http.post('http://localhost/Moody/php/Follow.php', data)
-      .subscribe({
-        next: (response) => {
-          console.log(`${action} successful`, response);
-          this.isFollowing = !this.isFollowing; // Toggle follow state based on response
-        },
-        error: (error) => {
-          console.error(`Error during ${action}`, error);
-        }
-      });
+    const artistId = (this.currentSong as any).artist_id;
+    if (!artistId) return;
+    this.likeFollowService.toggleFollow(artistId).subscribe({
+      next: (response) => {
+        console.log('Toggle follow response:', response);
+        this.isFollowing = response.following;
+      },
+      error: (error) => {
+        console.error('Error during toggle follow', error);
+      }
+    });
   }
 
   downloadSong() {
+    if (!this.isBrowser) {
+      return;
+    }
     var songUrl = this.currentSong.path;
     var fileName = this.currentSong.title;
     var anchor = document.createElement('a');
@@ -112,39 +131,32 @@ export class MusicBarComponent implements OnInit, OnDestroy {
     this.$destroy.complete();
   }
   checkLikeStatus(): void {
-    const username = this.musicPlayerService.getUsername();
-    const artist = this.currentSong.artist;
-    const title = this.currentSong.title;  
-    const data = {
-      username: username,
-      artist: artist,
-      name: title
-    };
-    this.http.post<{ isLiked: boolean }>('http://localhost/Moody/php/CheckLikeStatus.php', data).subscribe({
+    const songId = Number((this.currentSong as any).db_id);
+    if (!songId) {
+      this.hideHeartIcon = true;
+      return;
+    }
+    this.hideHeartIcon = false;
+    this.likeFollowService.likeStatus(songId).subscribe({
       next: (response) => {
-        this.showHeartIcon = response.isLiked;
+        this.showHeartIcon = !response.liked;
+      },
+      error: () => {
+        this.showHeartIcon = true;
       }
     });
   }
+
   likedSong() {
-    this.showHeartIcon = !this.showHeartIcon;
-    const action = this.showHeartIcon ? "remove" : "add";
-    const username = this.musicPlayerService.getUsername();
-    const artist = this.currentSong.artist;
-    const title = this.currentSong.title;
-    const data = {
-      username: username,
-      action: action,
-      artist: artist,
-      name: title
-    };
-    console.log(data);
-    this.http.post('http://localhost/Moody/php/Like.php', data).subscribe({
+    const songId = Number((this.currentSong as any).db_id);
+    if (!songId) return;
+    this.likeFollowService.toggleLike(songId).subscribe({
       next: (response: any) => {
-        console.log('Response from like/unlike operation:', response);
+        console.log('Toggle like response:', response);
+        this.showHeartIcon = !response.liked;
       },
       error: (error) => {
-        console.error('Error during like/unlike operation:', error);
+        console.error('Error during toggle like operation:', error);
       }
     });
   }
@@ -152,6 +164,9 @@ export class MusicBarComponent implements OnInit, OnDestroy {
 
 
   barPlayPause() {
+    if (!this.isBrowser || !this.audio) {
+      return;
+    }
     if (this.audio.paused) this.audio.play();
     else this.audio.pause()
     this.musicPlayerService.setIsPaused(this.audio.paused)
@@ -165,6 +180,9 @@ export class MusicBarComponent implements OnInit, OnDestroy {
 
   //mute music and change the sound icon
   muteMusic() {
+    if (!this.isBrowser || !this.audio) {
+      return;
+    }
     var muteIcon = document.getElementById('soundIcon');
     if (muteIcon) {
       if (muteIcon.className == "fa-solid fa-volume-high") {
@@ -179,6 +197,9 @@ export class MusicBarComponent implements OnInit, OnDestroy {
 
   //change music volume with range bar 
   changeVolume(event: any) {
+    if (!this.isBrowser || !this.audio) {
+      return;
+    }
     this.audio.volume = event.target.value;
   }
 
@@ -189,6 +210,9 @@ export class MusicBarComponent implements OnInit, OnDestroy {
 
   //chnage icon (play/pause) of the music player bar
   changeIcon() {
+    if (!this.isBrowser || !this.audio) {
+      return;
+    }
     var iconElement = document.getElementById('play-pause-icon');
     if (iconElement)
       iconElement.className = this.audio.paused ? "ph-bold ph-play" : "ph-bold ph-pause"

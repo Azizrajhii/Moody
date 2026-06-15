@@ -20,7 +20,8 @@ export class UploadFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.UploadForm = new FormGroup({
-    songname: new FormControl(null, [Validators.required, Validators.pattern('[a-zA-Z0-9@. ]*')]),
+      songname: new FormControl(null, [Validators.required, Validators.pattern('[a-zA-Z0-9@. ]*')]),
+      title: new FormControl(null),
       ArtistName: new FormControl(''),
       mood: new FormControl(null),
       category: new FormControl(null),
@@ -63,17 +64,14 @@ export class UploadFormComponent implements OnInit {
       formData.append('songname', this.UploadForm.value.songname);
 
       if (this.selectedAudioFile) {
-        formData.append('audioFile', this.selectedAudioFile, this.selectedAudioFile.name);
+        formData.append('song', this.selectedAudioFile, this.selectedAudioFile.name);
       } else {
         console.error('No audio file is selected');
         return;
       }
 
       if (this.selectedImageFile) {
-        formData.append('imageFile', this.selectedImageFile, this.selectedImageFile.name);
-      } else {
-        console.error('No image file is selected');
-        return;
+        formData.append('cover', this.selectedImageFile, this.selectedImageFile.name);
       }
       return formData;
     } else {
@@ -82,40 +80,45 @@ export class UploadFormComponent implements OnInit {
   }
   //upload function to send data to the BD
   Upload(): void {
+    const forms = {
+      title: this.UploadForm.value.songname,
+      mood: this.UploadForm.value.mood,
+      category: this.UploadForm.value.category,
+      activity: this.UploadForm.value.activity,
+      tempo: this.UploadForm.value.tempo,
+    };
 
-    var forms = this.UploadForm.value;
     const formData = this.Datafiles();
 
     if (formData) {
       this.serviceUpload.uploadSong(formData, forms).subscribe({
         next: (response) => {
-          if (response) {
+          if (response?.result === 'success') {
             Swal.fire({
-              title: "Congratulations",
-              text: "Your song has been added",
-              icon: "success"
+              title: 'Congratulations',
+              text: 'Your song has been added',
+              icon: 'success'
             });
-            this.router.navigate(['/adminArtist']);
+            this.router.navigate(['/profile']);
           } else {
             Swal.fire({
-              icon: "error",
-              title: "Oops...",
-              text: response.message,
+              icon: 'error',
+              title: 'Oops...',
+              text: response?.message || 'Upload failed',
             });
           }
         },
         error: (err) => {
-          console.error("Error during parsing:", err);
+          console.error('Error during parsing:', err);
           Swal.fire({
-            icon: "error",
-            title: "Oops...",
-            text: "An error occurred: " + err.message,
+            icon: 'error',
+            title: 'Oops...',
+            text: 'An error occurred: ' + (err?.message || 'Unknown error'),
           });
         }
-      });      
-
+      });
     } else {
-      console.error("Form data creation failed or form is not valid.");
+      console.error('Form data creation failed or form is not valid.');
     }
   }
 

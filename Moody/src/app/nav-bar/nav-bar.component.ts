@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthentificationService } from '../services/authentification.service';
 import { Observable } from 'rxjs';
 import { CommonModule, NgIf } from '@angular/common';
@@ -9,7 +9,7 @@ import { PROFILService } from '../services/profil.service';
 @Component({
   selector: 'app-nav-bar',
   standalone: true,
-  imports: [RouterLink,NgIf,CommonModule],
+  imports: [RouterLink, RouterLinkActive, NgIf, CommonModule],
   templateUrl: './nav-bar.component.html',
   styleUrl: './nav-bar.component.css'
 })
@@ -24,15 +24,15 @@ export class NavBarComponent implements OnInit {
 
   //--------------
   ngOnInit(): void {
-    this.loggedin=this.loginservice.loggedIn;
+    this.loggedin = this.loginservice.loggedIn;
 
-    if (this.loggedin){
-      this.username=this.loginservice.username;
-    }
-
-    this.ProfileS.profiledata().subscribe(result => {
-      this.profileData = result.data;
-      console.log(this.profileData);
+    this.loginservice.isLoggedIn().subscribe(isLoggedIn => {
+      if (isLoggedIn) {
+        this.username = this.loginservice.username;
+        this.ProfileS.profiledata().subscribe(result => {
+          this.profileData = result?.data ?? {};
+        });
+      }
     });
   }
 
@@ -42,9 +42,14 @@ export class NavBarComponent implements OnInit {
     this.isUserMenuOpen = !this.isUserMenuOpen;
   }
 
-  logout(){
-    this.loginservice.logout();
-    this.router.navigate(['/']);
+  logout() {
+    this.loginservice.logout().subscribe({
+      next: () => this.router.navigate(['/']),
+      error: () => {
+        this.loginservice.clearSession();
+        this.router.navigate(['/']);
+      }
+    });
   }
 
   pdp(){

@@ -1,83 +1,98 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Observable, catchError, map, throwError } from 'rxjs';
-import { Song } from '../model/song';
-import { JwtHelperService } from '@auth0/angular-jwt';
+import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Observable, throwError } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GeneratedsongsService {
+  private apiUrl = environment.apiUrl;
+  private isBrowser: boolean;
 
-  public songType: any[] = [
-    {
-      "mood": "",
-      "category": "",
-      "activity": "",
-      "tempo": ""
-    }
-  ];
+  /** Filter state accumulated across the mood/category/activity/tempo steps */
+  public songType: any = {
+    mood: '',
+    category: '',
+    activity: '',
+    tempo: '',
+  };
 
-  collectingSongType(type: string, choice: string) {
-    if (type in this.songType[0]) { // Check if the specified type exists in the object
-      this.songType[0][type] = choice; // Use bracket notation to access the property dynamically
+  constructor(
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+  }
+
+  collectingSongType(type: string, choice: string): void {
+    if (type in this.songType) {
+      this.songType[type] = choice;
     } else {
-      console.error("Invalid song type specified.");
+      console.error('Invalid song type:', type);
     }
   }
-  jwtHelper: JwtHelperService;
-  constructor(private http: HttpClient) {
-    this.jwtHelper = new JwtHelperService();
-  }
 
+  /**
+   * Generate a playlist based on the accumulated filters.
+   * POST /api/generate
+   */
   generate(data: any): Observable<any> {
-    return this.http.post<any>("http://localhost/Moody/php/Generate.php", data)
-      .pipe(
-        map(response => {
-          return response; // transform the response if needed
-        }),
-        catchError(error => {
-          console.error('Error in HTTP request', error);
-          return throwError(() => new Error('Error in HTTP request'));
-        })
-      );
+    return this.http.post<any>(`${this.apiUrl}/generate`, data).pipe(
+      map(res => res.songs || []),
+      catchError(err => {
+        console.error('Generate error', err);
+        return throwError(() => err);
+      })
+    );
   }
 
+  /**
+   * Get trending songs (most liked).
+   * GET /api/trending
+   */
   trending(): Observable<any> {
-    return this.http.get<any>("http://localhost/Moody/php/Trending.php")
-      .pipe(
-        map(response => {
-          return response;
-        }),
-        catchError(error => {
-          console.error('Error in HTTP request', error);
-          return throwError(() => new Error('Error in HTTP request'));
-        })
-      );
+    return this.http.get<any>(`${this.apiUrl}/trending`).pipe(
+      map(res => res.songs || []),
+      catchError(err => {
+        console.error('Trending error', err);
+        return throwError(() => err);
+      })
+    );
   }
 
+  /**
+   * Get liked songs for the current user.
+   * POST /api/likes
+   */
   liked(): Observable<any> {
-    const tk = localStorage.getItem('token');
-
-    if (!tk) {
-      console.error('Token not found in local storage');
-      return throwError(() => new Error('Authentication token not found'));
+    if (!this.isBrowser) {
+      return throwError(() => new Error('Not in browser'));
     }
-
-    const token = this.jwtHelper.decodeToken(tk);
-    const username = token.data.username;
-    const data = { 
-      "username": username 
-    };
-
-    return this.http.post<any>("http://localhost/Moody/php/LikedPage.php", data)
-      .pipe(
-        map(response => response),
-        catchError(error => {
-          console.error('Error in HTTP request', error);
-          return throwError(() => new Error('Error in HTTP request'));
-        })
-      );
+    return this.http.post<any>(`${this.apiUrl}/likes`, {}).pipe(
+      map(res => res.songs || []),
+      catchError(err => {
+        console.error('Liked songs error', err);
+        return throwError(() => err);
+      })
+    );
   }
 
+  /**
+   * Get personalized recommendations for the given user.
+   */
+  recommendations(userId: number | null): Observable<any> {
+    if (!this.isBrowser || !userId) {
+      return throwError(() => new Error('User not available for recommendations'));
+    }
+    return this.http.get<any>(`${this.apiUrl}/recommendations/${userId}`).pipe(
+      map(res => res.songs || []),
+      catchError(err => {
+        console.error('Recommendations error', err);
+        return throwError(() => err);
+      })
+    );
+  }
 }

@@ -1,29 +1,69 @@
 <app-header-banner></app-header-banner>
-<div class="container-fluid" style="padding: 20px 20px;">
-    <div class="container-fluid text-center pt-4 text-light" style="background-color: #121212;padding-bottom: 50px;">
 
-        <h1 class="h1 title pb-2">MOOD</h1>
-
-        <div class="row justify-content-center">
-            <div class="col-md-10 col-lg-8 col-xl-7 col-xxl-6 " >
-                <div class="row justify-content-center mood-list">
-                    <div *ngFor="let item of moodListTypes" (click)="setType(item.title)" routerLink="/category-list" class="col-md-3 col-5 mood-option" [ngStyle]="{'background-color': item.background_color}">
-                        <h5 style="padding-top: 10px;" >{{item.title}}</h5>
-                        <img [src]="item.path" alt="item.title">
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row justify-content-center buttons ">
-            <div class="col-md-2 col-xxl-1 pt-1 col-8 skip">
-                <span>Skip</span>
-            </div>
-            <div class="col-md-2 col-xxl-1 col-8 pt-1  generate">
-                <span>Generate</span>
-            </div>
-        </div>
-        
+<section class="mood-section page-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="moody-section-title">What's your mood?</h2>
+      <p class="moody-section-subtitle">Pick a vibe and we'll build your perfect playlist</p>
     </div>
-</div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-md-10">
+        <div class="row justify-content-center mood-grid">
+          <div *ngFor="let item of moodListTypes" (click)="setType(item.title)" routerLink="/category-list"
+            class="col-md-3 col-6 mood-option" [ngStyle]="{'--mood-color': item.background_color}">
+            <div class="mood-option-inner">
+              <h5 class="mood-label">{{item.title}}</h5>
+              <img [src]="item.path" [alt]="item.title" width="80" height="80" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mood-actions text-center">
+      <span class="mood-skip">Skip</span>
+      <span class="moody-btn moody-btn-primary mood-generate">Generate</span>
+    </div>
+  </div>
+</section>
+
+<section class="recommendations-section page-section" *ngIf="recommendations.length > 0">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="moody-section-title">Recommended for you</h2>
+      <p class="moody-section-subtitle">Based on your recent listening activity</p>
+    </div>
+
+    <div class="row song-grid">
+      <div *ngFor="let song of recommendations; let i = index" class="col-lg-3 col-md-4 col-6 song-col">
+        <div class="song-card" (click)="navigateWithAuthGuard(song)">
+          <div class="song-cover-wrap">
+            <img [src]="song.img || 'assets/img/default-cover.svg'" [alt]="song.title" width="160" height="160" loading="lazy">
+            <span class="play-btn" [id]="song.id">
+              <i class="fa-solid fa-play"></i>
+            </span>
+          </div>
+          <div class="song-meta">
+            <h5 class="song-title">{{song.title}}</h5>
+            <p class="song-artist">{{song.artist}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="recommendations-message page-section" *ngIf="recommendations.length === 0 && !hasRecommendationError">
+  <div class="container text-center">
+    <p class="moody-section-subtitle">Log in and play songs to get personalized recommendations here.</p>
+  </div>
+</section>
+
+<section class="recommendations-error page-section" *ngIf="hasRecommendationError">
+  <div class="container text-center">
+    <p class="moody-section-subtitle">Unable to load recommendations right now. Please refresh or try again later.</p>
+  </div>
+</section>
+
 <app-trending-list></app-trending-list>

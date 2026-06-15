@@ -2,7 +2,7 @@ import { NgFor } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthentificationService } from '../services/authentification.service';
-import { HttpClient } from '@angular/common/http';
+import { LikeFollowService } from '../services/like-follow.service';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -20,7 +20,10 @@ export class AvisComponent {
   avis: FormGroup = new FormGroup({});
   loggedin: any;
   username: string | undefined;
-  constructor(private update_autho: AuthentificationService,private http: HttpClient){}
+  constructor(
+    private update_autho: AuthentificationService,
+    private likeFollowService: LikeFollowService
+  ){}
 
   ngOnInit(): void {
     this.avis_list();
@@ -47,17 +50,18 @@ export class AvisComponent {
     if(this.rating==0){
       this.rating=1
     }
-    this.avis.patchValue({
-      rate: this.rating              
-    });
+    const message = this.avis.value.message;
 
-    this.http.post("http://localhost/Moody/php/Add_Avis.php", this.avis.value).subscribe((res: any) => {
-      if (res.result) {
+    this.likeFollowService.addGeneralReview(this.rating, message).subscribe((res: any) => {
+      if (res.result === 'success') {
         Swal.fire({
           title: "Thnx for ur Time",
           text: "ur Avis Added",
           icon: "success"
         });
+        this.avis.reset();
+        this.rating = 0;
+        this.avis_list();
       }
     });
   }
@@ -68,8 +72,14 @@ export class AvisComponent {
 
   Avis:any[]=[];
   avis_list(){
-    this.http.get("http://localhost/Moody/php/List_Avis.php").subscribe((res: any) => {
-      this.Avis = res;
+    this.likeFollowService.getGeneralReviews().subscribe((res: any) => {
+      if (res && res.reviews) {
+        this.Avis = res.reviews.map((r: any) => ({
+          message: r.comment,
+          username: r.user?.name || 'Anonymous',
+          avis: r.rating
+        }));
+      }
     });
   }
 }

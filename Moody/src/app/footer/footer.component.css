@@ -1,41 +1,95 @@
-.information-list{
-    padding-top: 10px;
-}
-li{
-    float: left;
-}
-
-/*informmation list */
-.footer-link{
-    text-decoration: none;
-    color: white;
-    font-weight: 300;
-    font-size:14px;
-    padding: 10px;
+.moody-footer {
+  background: var(--moody-surface);
+  border-top: 1px solid var(--moody-border);
+  padding: 2rem 1.5rem;
+  margin-top: 2rem;
 }
 
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
 
-/* Social links */
-i{
-    font-size: larger;
-    background-color: #292929;
-    padding: 12px;
-    border-radius: 50%;
-    text-decoration: none;
-    color: white;
-    margin: 0px 5px 10px 0px;
+.footer-copy {
+  color: var(--moody-text-subtle);
+  font-size: 0.85rem;
+  margin: 0;
 }
-/*effects*/
-.fa-facebook:hover{
-    color: #0866ff;
-    background-color: white;
 
+.footer-nav {
+  display: flex;
+  gap: 1.5rem;
 }
-.fa-instagram:hover{
-    background: rgb(131,58,180);
-    background: linear-gradient(90deg, rgba(131,58,180,1) 0%, rgba(253,29,29,1) 100%, rgba(252,176,69,1) 100%);
+
+.footer-nav a {
+  color: var(--moody-text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: color var(--moody-transition);
 }
-.fa-twitter:hover{
-    background-color: white;
-    color: rgb(67, 133, 219);
+
+.footer-nav a:hover {
+  color: var(--moody-accent);
+}
+
+.footer-social {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--moody-surface-elevated);
+  border-radius: 50%;
+  color: var(--moody-text-muted);
+  transition: color var(--moody-transition), background var(--moody-transition), transform var(--moody-transition);
+}
+
+.footer-social a:hover {
+  color: var(--moody-text);
+  background: var(--moody-surface-hover);
+  transform: translateY(-2px);
+}
+
+.footer-social .fa-facebook:hover { color: #0866ff; }
+.footer-social .fa-instagram:hover { color: #e1306c; }
+.footer-social .fa-twitter:hover { color: #1da1f2; }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--moody-border);
+  color: var(--moody-text-subtle);
+  font-size: 0.8rem;
+}
+
+.footer-bottom .fa-heart {
+  color: #ff0066;
+  font-size: 0.75rem;
+}
+
+.footer-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  opacity: 0.7;
+}
+
+@media (max-width: 576px) {
+  .footer-top {
+    flex-direction: column;
+    text-align: center;
+  }
 }

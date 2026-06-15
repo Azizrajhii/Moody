@@ -1,8 +1,8 @@
 import { NgIf } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { LikeFollowService } from '../services/like-follow.service';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -14,7 +14,7 @@ import Swal from 'sweetalert2';
 })
 export class ContactComponent {
   ContactF: FormGroup = new FormGroup({});
-  constructor(private http: HttpClient, private router: Router) { }
+  constructor(private likeFollowService: LikeFollowService, private router: Router) { }
   ngOnInit(): void {
     this.ContactF = new FormGroup({
       username: new FormControl(null, [Validators.required, Validators.pattern('[a-zA-Z0-9 ]*')]),
@@ -26,7 +26,13 @@ export class ContactComponent {
   }
   SendM() {
     if (this.ContactF.valid) {
-      this.http.post("http://localhost/Moody/php/contact.php", this.ContactF.value).subscribe((res: any) => {
+      const data = {
+        name: this.ContactF.value.username,
+        email: this.ContactF.value.email,
+        subject: this.ContactF.value.subject,
+        message: this.ContactF.value.message
+      };
+      this.likeFollowService.sendContact(data).subscribe((res: any) => {
         if (res.result === "success") {
           Swal.fire({
             title: "Good job!",

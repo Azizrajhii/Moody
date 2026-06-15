@@ -27,30 +27,30 @@ export class ForgotPwdComponent implements OnInit {
 
   FUP() {
     if (this.FUPForm.valid) {
-      this.Codeservice.code(this.FUPForm.value).subscribe((res: any) => {
+      const email = this.FUPForm.value.email;
+      this.Codeservice.sendCode(email).subscribe((res: any) => {
         if (res.result === "success") {
           Swal.fire({
             title: "Request sent!",
             text: "Check your email",
             icon: "success"
           });
+          localStorage.setItem('reset_email', email);
           this.router.navigate(['/forgot-pwdcode']);
-        }else{
+        } else {
           Swal.fire({
             icon: "error",
             title: "Oops...",
-            text: "Something went wrong!",
+            text: res.message || "Something went wrong!",
           });
         }
-        if(res.email_error =="email incorrect"){
-          this.FUPForm.get("email")?.setErrors({incorrect : true})
+        if (res.email_error === "email incorrect") {
+          this.FUPForm.get("email")?.setErrors({ incorrect: true });
         }
       },
-        (error) => {
-          console.error("Error occurred:", error);
-        }
-      );
-
+      (error) => {
+        console.error("Error occurred:", error);
+      });
     }
   }
 }

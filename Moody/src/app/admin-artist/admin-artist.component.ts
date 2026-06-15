@@ -32,8 +32,7 @@ export class AdminArtistComponent {
   }
 
   update(id: any, name: string) {
-    const data = { id: id, name: name };
-    this.http.post<any>('http://localhost/Moody/php/EditNameSong.php', data)
+    this.adminArtistService.updateSongName(id, name)
       .subscribe({
         next: response => {
           Swal.fire(
@@ -47,21 +46,22 @@ export class AdminArtistComponent {
   }
 
   load(){
-    this.adminArtistService.list().subscribe({
+    this.adminArtistService.listSongs().subscribe({
       next: (data: Song[]) => {
-        this.songList = data
-        //console.log(this.songList);
+        console.log('Admin song list response:', data);
+        this.songList = data;
       },
-      error: (error) => console.error('There was an error retrieving the songs:', error)
+      error: (error) => {
+        console.error('There was an error retrieving the songs:', error);
+        this.songList = [];
+      }
     });
   }
 
   Delete(id: any) {
-    var data = { id: id };
-    
-    this.http.post<any>('http://localhost/Moody/php/DeleteSong.php', data)
-      .subscribe(
-        response => {
+    this.adminArtistService.deleteSong(id)
+      .subscribe({
+        next: response => {
           Swal.fire({
             title: "Success!",
             text: "Song Deleted",
@@ -69,10 +69,10 @@ export class AdminArtistComponent {
           });
           this.load();
         },
-        error => {
+        error: error => {
           console.error("Error:", error);
         }
-      );
+      });
   }
   
   

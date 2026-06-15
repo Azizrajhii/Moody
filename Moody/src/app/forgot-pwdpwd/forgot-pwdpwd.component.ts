@@ -4,8 +4,6 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, ReactiveFormsModule, FormControl } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import Swal from 'sweetalert2';
-import { AuthentificationService } from '../services/authentification.service';
-import { jwtDecode } from 'jwt-decode';
 import { FUPService } from '../services/fup.service';
 
 @Component({
@@ -31,51 +29,53 @@ export class ForgotPwdpwdComponent implements OnInit {
   PWDForm: FormGroup = new FormGroup({});
 
   PWD() {
-    const pwdControl = this.PWDForm.get('pwd');
-    console.log('Password control value:', pwdControl?.value);
-
     if (this.PWDForm.get('pwd')?.value === this.PWDForm.get('cpwd')?.value) {
-      this.remove_code.check_code().subscribe((token: any) => {
-        const data1 = this.PWDForm.value;
-        const tkn = jwtDecode(token) as { data: { code: string, email: string } };
-        const tkne = tkn.data.email;
-        const data = {
-          pwd: data1.pwd,
-          email: tkne
-        };
+      const email = localStorage.getItem('reset_email');
+      const code = localStorage.getItem('reset_code');
+      const password = this.PWDForm.get('pwd')?.value;
 
-        console.log("cha999", data);
+      if (!email || !code) {
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "Invalid reset session. Please request a new code.",
+        });
+        this.router.navigate(['/forgot-pwd']);
+        return;
+      }
 
-        this.http.post("http://localhost/Moody/php/Reset_ur_pwd.php", data).subscribe((res: any) => {
-          console.log(res);
-          if (res.result === "success") {
-            Swal.fire({
-              title: "Good job!",
-              text: "ur password updated",
-              icon: "success"
-            });
-            this.remove_code.rpwd();
-            this.router.navigate(['/login']);
-          } else {
-            Swal.fire({
-              icon: "error",
-              title: "Oops...",
-              text: "Something went wrong!",
-            });
-          }
-        }),
+      const data = {
+        email: email,
+        code: code,
+        password: password
+      };
 
-
-          (error: HttpErrorResponse) => { // Explicitly declare the type of error parameter
-            console.error("Error occurred:", error);
-          };
+      this.remove_code.resetPassword(data).subscribe((res: any) => {
+        if (res.result === "success") {
+          Swal.fire({
+            title: "Good job!",
+            text: "Your password updated successfully",
+            icon: "success"
+          });
+          this.remove_code.rpwd();
+          localStorage.removeItem('reset_code');
+          this.router.navigate(['/login']);
+        } else {
+          Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: res.message || "Something went wrong!",
+          });
+        }
+      },
+      (error: HttpErrorResponse) => {
+        console.error("Error occurred:", error);
       });
-    }
-    else {
+    } else {
       Swal.fire({
         icon: "error",
         title: "Oops...",
-        text: "confirme ur password!",
+        text: "Confirm your password correctly!",
       });
     }
   }

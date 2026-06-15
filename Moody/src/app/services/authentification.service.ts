@@ -2,48 +2,134 @@ import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
-import { jwtDecode } from "jwt-decode";
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthentificationService {
-  token : any
-  username: string |undefined;
-  
+  private apiUrl = environment.apiUrl;
+  private isBrowser: boolean;
+
+  /** Stores the full user object returned by Laravel */
+  private currentUser: any = null;
+
   loggedIn = new BehaviorSubject<boolean>(false);
 
-  constructor(private http: HttpClient,@Inject(PLATFORM_ID) private platformId: Object) {
-    // Check if the code is running in the browser environment before accessing localStorage
-    if (isPlatformBrowser(this.platformId)) {
-      this.token = localStorage.getItem('token');
-      if (this.token) {
+  constructor(
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+
+    if (this.isBrowser) {
+      const token = localStorage.getItem('token');
+      const user  = localStorage.getItem('user');
+
+      if (token) {
         this.loggedIn.next(true);
-        const decoded = jwtDecode(this.token);
-        this.username  = (decoded as { data: { username: string } }).data.username;
+      }
+      if (user) {
+        try {
+          this.currentUser = JSON.parse(user);
+        } catch {}
       }
     }
   }
 
-  login(user: { Username: string, Password: string }): Observable<any> {
-    return this.http.post<any>("http://localhost/Moody/php//login.php",user).pipe(
+  // ─── Auth ──────────────────────────────────────────────────────────────────
+
+  login(credentials: { username: string; pwd: string }): Observable<any> {
+    const login = credentials.username?.trim() ?? '';
+    const password = credentials.pwd?.trim() ?? '';
+
+    const payload = {
+      email: login,
+      username: login,
+      password,
+    };
+
+    return this.http.post<any>(`${this.apiUrl}/login`, payload).pipe(
       tap(response => {
-        if (response.result && response.jwt) {
-          localStorage.setItem('token', response.jwt);
+        if (response.token && this.isBrowser) {
+          localStorage.setItem('token', response.token);
+          localStorage.setItem('user', JSON.stringify(response.user));
+          this.currentUser = response.user;
           this.loggedIn.next(true);
         }
       })
     );
   }
-  
 
-  logout() {
-    localStorage.removeItem('token');
+  register(data: { name: string; email: string; password: string }): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/register`, data).pipe(
+      tap(response => {
+        if (response.token && this.isBrowser) {
+          localStorage.setItem('token', response.token);
+          localStorage.setItem('user', JSON.stringify(response.user));
+          this.currentUser = response.user;
+          this.loggedIn.next(true);
+        }
+      })
+    );
+  }
+
+  logout(): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/logout`, {}).pipe(
+      tap(() => this.clearSession())
+    );
+  }
+
+  clearSession(): void {
+    if (this.isBrowser) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+    }
+    this.currentUser = null;
     this.loggedIn.next(false);
   }
+
+  // ─── Accessors ─────────────────────────────────────────────────────────────
 
   isLoggedIn(): Observable<boolean> {
     return this.loggedIn.asObservable();
   }
-}
 
+  getUser(): any {
+    return this.currentUser;
+  }
+
+  getUsername(): string | undefined {
+    return this.currentUser?.name ?? undefined;
+  }
+
+  /** Alias used by legacy components */
+  get username(): string | undefined {
+    return this.getUsername();
+  }
+
+  getUserEmail(): string | null {
+    return this.currentUser?.email ?? null;
+  }
+
+  isAdmin(): boolean {
+    return !!this.currentUser?.is_admin;
+  }
+
+  getToken(): string | null {
+    if (!this.isBrowser) return null;
+    return localStorage.getItem('token');
+  }
+
+  /** Refresh user data from the API */
+  refreshUser(): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/user`).pipe(
+      tap(response => {
+        if (response.user && this.isBrowser) {
+          this.currentUser = response.user;
+          localStorage.setItem('user', JSON.stringify(response.user));
+        }
+      })
+    );
+  }
+}

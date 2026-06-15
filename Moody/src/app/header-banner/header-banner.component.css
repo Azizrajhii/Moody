@@ -1,42 +1,112 @@
-.parent-container {
-    position: relative;
-    width: 100%; /* You can adjust the width as per your requirement */
-    height: 50vh; /* You can adjust the height as per your requirement */
-    background-image: url('../../assets/img/header-banner.png'); /* Replace 'your-image.jpg' with your image file path */
-    background-size: cover;
-    background-position: center;
-    overflow: hidden;
-}
-.child-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
+.hero-banner {
+  position: relative;
+  min-height: 52vh;
+  background-image: url('../../assets/img/header-banner.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
 }
 
-.row{
-    color: white;
-    padding: 20px 10px;
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.3) 0%,
+    rgba(10, 10, 10, 0.75) 60%,
+    var(--moody-bg) 100%
+  );
 }
-h1:nth-child(2){
-    margin-left: 10%;
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 3rem 1.5rem;
 }
-.btn{
-    color: white;
-    border: 1px solid white;
-    padding: 5px 30px;
-    border-radius: 5px;
+
+.hero-eyebrow {
+  color: var(--moody-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
 }
-::placeholder {
-    text-align: center;
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.hero-highlight {
+  background: var(--moody-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-desc {
+  color: var(--moody-text-muted);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}
+
+.hero-search {
+  position: relative;
+  max-width: 420px;
+  margin: 0 auto 1.75rem;
+}
+
+.hero-search-icon {
+  position: absolute;
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--moody-accent);
+  font-size: 1.1rem;
+}
+
+.hero-input {
+  width: 100%;
+  padding: 1rem 1.25rem 1rem 3rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--moody-border);
+  border-radius: var(--moody-radius-pill);
+  color: var(--moody-text);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--moody-transition), background var(--moody-transition);
+}
+
+.hero-input::placeholder {
+  color: var(--moody-text-subtle);
+}
+
+.hero-input:focus {
+  border-color: rgba(255, 215, 0, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 576px) {
+  .hero-banner {
+    min-height: 65vh;
   }
-.form-control:focus {
-    box-shadow:none;
-    border: none;
-}
-.form-control{
-    text-align: center;
-    border: none;
+
+  .hero-actions .moody-btn {
+    width: 100%;
+    max-width: 280px;
+  }
 }

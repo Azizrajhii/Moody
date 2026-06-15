@@ -1,75 +1,74 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FormGroup } from '@angular/forms';
-import { JwtHelperService } from '@auth0/angular-jwt';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, map, switchMap, tap } from 'rxjs/operators';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UploadSongService {
+  private apiUrl = environment.apiUrl;
 
-  private jwtHelper: JwtHelperService;
+  constructor(private http: HttpClient) {}
 
-  constructor(private http: HttpClient) {
-    this.jwtHelper = new JwtHelperService();
-  }
-
+  /**
+   * Get the artist nickname of the authenticated user.
+   * POST /api/upload/nickname
+   */
   getNickname(): Observable<any> {
-    const tk = localStorage.getItem('token');
-
-    if (tk) {
-      const token = this.jwtHelper.decodeToken(tk);
-      const username = token.data.username;
-      var data = {
-        "user": username
-      }
-      if (username) {
-        return this.http.post<any>("http://localhost/Moody/php/nickname.php", data).pipe(
-          map(response => {
-            if (response.result === "success") {
-              return response.nickname;
-            } else {
-              throw new Error('Failed to retrieve nickname');
-            }
-          })
-        );
-      }
-    }
-
-    return of(null);
-  }
-  uploadSong(formData: FormData, forms: any): Observable<any> {
-    // Start the upload process by posting the formData
-    return this.http.post<any>('http://localhost/Moody/php/uploadSong.php', formData).pipe(
-      switchMap(response => {
-        console.log(response);
-        if (response.result === "success") {
-          forms.url = response.url;
-          forms.cover = response.cover;
-          console.log(forms);
-
-          // Now post the forms to the server
-          return this.http.post<any>('http://localhost/Moody/php/UploadSongsForms.php', forms).pipe(tap(response => {
-            console.log(response);
-          }));
-        } else {
-          return throwError(() => new Error('Failed to process the song upload: ' + response.message));
+    return this.http.post<any>(`${this.apiUrl}/upload/nickname`, {}).pipe(
+      map(response => {
+        if (response.result === 'success') {
+          return response.nickname ?? response.artist?.name;
         }
+        throw new Error('Failed to retrieve nickname');
+      }),
+      catchError(err => {
+        console.error('Nickname error', err);
+        return of(null);
       })
     );
   }
 
-  update_profile_pic(formData:FormData): Observable<any>{
-    return this.http.post<any>('http://localhost/Moody/php/UpdateProfilePic.php', formData)
-      .pipe(
-        tap(response => console.log(response)), // Logging the response
-        catchError(error => {
-          console.error('Error updating profile picture:', error);
-          throw error; // Rethrowing the error to be handled by the component
-        })
-      );
+  /**
+   * Upload a song file (audio + optional cover).
+   * POST /api/upload/song
+   */
+  uploadSong(formData: FormData, forms: any): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/upload/song`, formData).pipe(
+      switchMap(response => {
+        if (response.result === 'success') {
+          forms.title      = forms.title || forms.songname;
+          forms.path       = response.path;
+          forms.cover_path = response.cover_path;
+          forms.url        = response.url;
+          forms.cover      = response.cover;
 
+          return this.http.post<any>(`${this.apiUrl}/upload/forms`, forms).pipe(
+            tap(r => console.log('Song saved:', r))
+          );
+        }
+        return throwError(() => new Error('Upload failed: ' + response.message));
+      }),
+      catchError(err => {
+        console.error('Upload song error', err);
+        return throwError(() => err);
+      })
+    );
+  }
+
+  /**
+   * Update profile picture.
+   * POST /api/upload/profile-picture
+   */
+  update_profile_pic(formData: FormData): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/upload/profile-picture`, formData).pipe(
+      tap(response => console.log('Profile pic updated:', response)),
+      catchError(err => {
+        console.error('Profile pic error', err);
+        return throwError(() => err);
+      })
+    );
   }
 }

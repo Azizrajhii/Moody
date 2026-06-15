@@ -5,9 +5,9 @@ import { FormsModule, ReactiveFormsModule, FormGroup, FormControl, Validators } 
 import { Router, RouterLink } from '@angular/router';
 import Swal from 'sweetalert2';
 import { AuthentificationService } from '../services/authentification.service';
-import { profile } from 'console';
 import { switchMap } from 'rxjs';
 import { UploadSongService } from '../services/upload-song.service';
+import { PROFILService } from '../services/profil.service';
 
 
 
@@ -22,7 +22,13 @@ export class UpdateProfileComponent implements OnInit, AfterViewInit {
   selectedImageFile: File | null = null;
 
 
-  constructor(private http: HttpClient, private router: Router, private update_autho: AuthentificationService,private serviceUpload: UploadSongService) { }
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+    private update_autho: AuthentificationService,
+    private serviceUpload: UploadSongService,
+    private profileService: PROFILService
+  ) { }
 
 
 
@@ -100,61 +106,41 @@ export class UpdateProfileComponent implements OnInit, AfterViewInit {
 
   //post fucntion
   update() {
-    var formData: any = new FormData();
-    formData.append('username', this.profile.value.user);
     if (this.selectedImageFile) {
-      formData.append('imgprofile', this.selectedImageFile, this.selectedImageFile.name);
-      this.update_pic(formData);
-    } else {
-      console.error('No image file is selected');
-      return;
+      const imgFormData = new FormData();
+      imgFormData.append('image', this.selectedImageFile, this.selectedImageFile.name);
+      this.update_pic(imgFormData);
     }
-    //UpdateProfilePic.php
-    if (this.profile.get('username')?.value) {
-      this.http.post("http://localhost/Moody/php/update.php", this.profile.value).subscribe((res: any) => {
-        console.log(res);
-        if (res.result) {
-          Swal.fire({
-            title: "Good job!",
-            text: "Thank you for joining us",
-            icon: "success"
-          });
-          this.update_autho.logout();
-          this.router.navigate(['/login']);
-        } else {
-          Swal.fire({
-            icon: "error",
-            title: "Oops...",
-            text: "Something went wrong!",
-          });
-        }
-      });
-    } else {
-      console.log(this.profile.value);
-      this.http.post("http://localhost/Moody/php/update.php", this.profile.value).subscribe((res: any) => {
-        console.log(res);
-        if (res.result) {
-          Swal.fire({
-            title: "Good job!",
-            text: "Thank you for joining us",
-            icon: "success"
-          });
+
+    const formValue = this.profile.value;
+    const updateData = new FormData();
+    const fullName = ((formValue.name || '') + ' ' + (formValue.lastname || '')).trim();
+    
+    if (fullName) {
+      updateData.append('name', fullName);
+    }
+    if (formValue.username) {
+      updateData.append('nickname', formValue.username);
+    }
+
+    this.profileService.updateProfile(updateData).subscribe((res: any) => {
+      if (res && res.result === 'success') {
+        Swal.fire({
+          title: "Good job!",
+          text: "Profile updated successfully",
+          icon: "success"
+        });
+        this.update_autho.refreshUser().subscribe(() => {
           this.router.navigate(['/profile']);
-        } else {
-          Swal.fire({
-            icon: "error",
-            title: "Oops...",
-            text: "Something went wrong!",
-          });
-        }
-        if (res.username_error == "username incorrect") {
-          this.profile.get("username")?.setErrors({ incorrect: true })
-        }
-        if (res.email_error == "email incorrect") {
-          this.profile.get("email")?.setErrors({ incorrect: true })
-        }
-      });
-    }
+        });
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "Something went wrong!",
+        });
+      }
+    });
   }
 
 }

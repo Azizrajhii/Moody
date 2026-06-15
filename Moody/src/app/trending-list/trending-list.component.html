@@ -1,85 +1,62 @@
-<div id="trending" class="container-fluid" style="padding: 20px;">
-    <div class="container-fluid text-center pt-3 text-light" style="background-color: #121212;padding-bottom: 50px;">
-        <!-- Component title-->
-        <h5 class="h2 title  p-4">Hear what’s Trending for free in Moody community</h5>
-
-        <!--  First song list of the componenet -->
-        <div class="row">
-            <div id="song" *ngFor="let item of songList1;let i = index" class="col-md-3 col-xl-2 col-6 mt-4">
-                <ng-container *ngIf="showDiv || i < 6">
-                    <div class="card" (click)="navigateWithAuthGuard(item)" (mouseenter)="MouseHover(item)"
-                        (mouseleave)="MouseLeave(i)">
-                        <img [src]="item.img" alt="song">
-                        <div class="card-body ">
-                            <h5 class="card-title">{{item.title}}</h5>
-                            <p class="card-text truncate-multiline">{{item.artist}}</p>
-                        </div>
-                        <span [id]="item.id"><i id="play" class="fa-solid fa-play"></i></span>
-                    </div>
-                </ng-container>
-
-            </div>
-        </div>
-
-        <!-- Show and hide second part of the songs-->
-        <div class="row pt-5 justify-content-center">
-            <div class="col-lg-9 col-xl-8 col-xxl-7">
-                <div class="row justify-content-center">
-                    <div class="col-md-4 button">
-                        <button id="explore" (click)="showHideExploreMore()"
-                            style="width: 12.5rem;">{{explore}}</button>
-                    </div>
-                    <div class="col-md-1 p-3 or">
-                        OR
-                    </div>
-                    <div class="col-md-4 button">
-                        <button style="width: 12.5rem;" type="button" (click)="TestArtiste()" data-bs-toggle="modal"
-                            data-bs-target="#staticBackdrop">
-                            Upload your own
-                        </button>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <!-- Button trigger modal -->
-
-
-        <!-- Modal -->
-        <div *ngIf="shouldShowModal">
-            <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-                aria-labelledby="staticBackdropLabel" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered">
-                    <div class="container">
-                        <form (ngSubmit)="NickName()" [formGroup]="ArtisteN">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h1 class="modal-title fs-5" id="staticBackdropLabel" style="color:#121212;">Become Artist
-                                    </h1>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                        aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="mb-3">
-                                        <label for="nicknameC" class="form-label" style="color: #121212;">
-                                            Nickname :
-                                        </label>
-                                        <input type="text" class="form-control" id="nicknameC" name="nicknameC" formControlName="nicknameC"
-                                            placeholder="Nickname">
-                                    </div>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary"
-                                        data-bs-dismiss="modal">Close</button>
-                                    <button type="submit" class="btn btn-primary">Join</button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+<section id="trending" class="trending-section page-section">
+  <div class="container moody-section">
+    <div class="section-header text-center">
+      <h2 class="moody-section-title">Trending in the community</h2>
+      <p class="moody-section-subtitle">Hear what's hot — free to stream on Moody</p>
     </div>
-</div>
+
+    <div class="row song-grid">
+      <div *ngFor="let item of songList1; let i = index" class="col-lg-3 col-md-4 col-6 song-col">
+        <ng-container *ngIf="showDiv || i < 6">
+          <div class="song-card" (click)="navigateWithAuthGuard(item)" (mouseenter)="MouseHover(item)"
+            (mouseleave)="MouseLeave(i)">
+            <div class="song-cover-wrap">
+              <img [src]="item.img || 'assets/img/default-cover.svg'" [alt]="item.title" width="160" height="160" loading="lazy">
+              <span class="play-btn" [id]="item.id">
+                <i class="fa-solid fa-play"></i>
+              </span>
+            </div>
+            <div class="song-meta">
+              <h5 class="song-title">{{item.title}}</h5>
+              <p class="song-artist">{{item.artist}}</p>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+    <div class="trending-actions">
+      <button class="moody-btn moody-btn-secondary" (click)="showHideExploreMore()">{{explore}}</button>
+      <span class="trending-or">or</span>
+      <button class="moody-btn moody-btn-primary" type="button" (click)="TestArtiste()" data-bs-toggle="modal"
+        data-bs-target="#staticBackdrop">
+        Upload your own
+      </button>
+    </div>
+
+    <div *ngIf="shouldShowModal">
+      <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content moody-modal">
+            <form (ngSubmit)="NickName()" [formGroup]="ArtisteN">
+              <div class="modal-header">
+                <h1 class="modal-title" id="staticBackdropLabel">Become an artist</h1>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <label for="nicknameC" class="form-label">Choose your nickname</label>
+                <input type="text" class="form-control moody-input" id="nicknameC" formControlName="nicknameC"
+                  placeholder="Your artist name">
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="moody-btn moody-btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="submit" class="moody-btn moody-btn-primary">Join</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

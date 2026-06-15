@@ -1,34 +1,64 @@
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-md-6 header-info">
-            <div class="profile-image">
-                <img class="rounded-circle" width="250px" height="250px" src="{{profileData.pdp}}" alt="profile-image">
-            </div>
-            <div class="user-info">
-                <span class="profile">Profile</span>
-                <h1 class="user-name">{{profileData.username}}</h1>
-                <span class="following-info"> {{profileData.nb_A}} Following</span>
-                &nbsp;
-                <span class="following-info"> {{profileData.nb_S}} Songs</span>
-            </div>
+<section class="profile-page">
+  <div class="profile-hero">
+    <div class="profile-hero-inner container">
+      <img class="profile-avatar"
+        [src]="profileData?.pdp || 'assets/img/default-avatar.svg'"
+        alt="Profile" width="200" height="200">
+      <div class="profile-details">
+        <span class="profile-badge">Profile</span>
+        <h1 class="profile-name">{{profileData?.username || 'User'}}</h1>
+        <div class="profile-stats">
+          <span><strong>{{profileData?.nb_A || 0}}</strong> Following</span>
+          <span><strong>{{profileData?.nb_S || 0}}</strong> Songs</span>
         </div>
+      </div>
     </div>
-</div>
-<div class="contianer-fluid text-light">
-    <div class="row artist-info" style="padding: 5% 11%">
-        <span class="col-12 followed-artist-title">Top artists this month</span><br>
-        <span class="private-visible-text">Only visible to you</span>
-        <div *ngFor="let item of followedArtists" class="col-md-3 col-xl-2  col-6 mt-4">
-            <div class="card" >
-                <img [src]="item.pdp" class="rounded-circle  card-img-top" height="180px" alt="...">
-                <div class="card-body">
-                  <h5 class="card-title">{{item.nickname}}</h5>
-                  <p class="card-text"><small class="text-muted">Artist</small></p>
-                </div>
-              </div>
-        </div>
-        <div class="col-12 pt-2">
-            <span class="showAll">Show all</span>
-        </div>
+  </div>
+
+  <div class="container profile-artists-section">
+    <div class="section-header">
+      <h2 class="moody-section-title">Top artists this month</h2>
+      <p class="moody-section-subtitle">Only visible to you</p>
     </div>
-</div>
+
+    <div class="row artist-grid" *ngIf="followedArtists.length; else noArtists">
+      <div *ngFor="let item of followedArtists" class="col-lg-2 col-md-3 col-6">
+        <div class="artist-card">
+          <img [src]="item.pdp || 'assets/img/default-avatar.svg'" [alt]="item.nickname" class="artist-avatar" width="140" height="140" loading="lazy">
+          <h5 class="artist-name">{{item.nickname}}</h5>
+          <p class="artist-role">Artist</p>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noArtists>
+      <p class="empty-state">No followed artists yet. Explore trending music to discover new artists!</p>
+    </ng-template>
+  </div>
+
+  <div class="container profile-songs-section mt-5">
+    <div class="section-header">
+      <h2 class="moody-section-title">My songs</h2>
+      <p class="moody-section-subtitle">Songs uploaded with your account</p>
+    </div>
+
+    <div class="row song-grid" *ngIf="songs.length; else noSongs">
+      <div *ngFor="let song of songs" class="col-lg-4 col-md-6 col-12 mb-4">
+        <div class="song-card">
+          <img [src]="song.cover || 'assets/img/default-cover.svg'" alt="Cover" class="song-cover" width="100%" loading="lazy" (error)="coverError($event)">
+          <div class="song-info">
+            <h3 class="song-title">{{ song.name || song.title || 'Untitled' }}</h3>
+            <p class="song-meta"><strong>Mood:</strong> {{ song.mood || 'Unknown' }}</p>
+            <p class="song-meta"><strong>Category:</strong> {{ song.category || 'Unknown' }}</p>
+            <audio *ngIf="song.url || song.path" controls [src]="song.url || song.path" class="w-100"></audio>
+            <p *ngIf="!(song.url || song.path)" class="song-meta song-warning">Audio file unavailable.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noSongs>
+      <p class="empty-state">You have not uploaded any songs yet. Upload one to see it here.</p>
+    </ng-template>
+  </div>
+</section>

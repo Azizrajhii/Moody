@@ -1,61 +1,89 @@
-.mood-list{
-    padding: 0 40px;
+.page-section {
+  padding: 1.5rem;
 }
-.mood-option{
-    color: white;
-    height: 170px;
-    background: #D84000;
-    overflow: hidden;
-    border-radius: 8px;
-    position: relative;
-    margin: 15px;
+
+.mood-section {
+  background: var(--moody-bg);
 }
-.mood-option:hover{
-    cursor: pointer; 
+
+.section-header {
+  margin-bottom: 2rem;
 }
-@media (max-width: 992px) {
-    .mood-option{
-        margin: 5px;
-        height: 150px;
-    }
-    #mood-list{
-        padding: 0 !important;
-    }
+
+.mood-grid {
+  gap: 0.5rem;
+}
+
+.mood-option {
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.mood-option-inner {
+  position: relative;
+  height: 160px;
+  background: var(--mood-color, #d84000);
+  border-radius: var(--moody-radius-md);
+  overflow: hidden;
+  padding: 1rem;
+  transition: transform var(--moody-transition), box-shadow var(--moody-transition);
+}
+
+.mood-option:hover .mood-option-inner {
+  transform: scale(1.03);
+  box-shadow: var(--moody-shadow);
+}
+
+.mood-label {
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.mood-option img {
+  position: absolute;
+  bottom: -12px;
+  right: -16px;
+  width: 90px;
+  height: 90px;
+  transform: rotate(25deg);
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.mood-actions {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.mood-skip {
+  color: var(--moody-text-muted);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--moody-transition);
+}
+
+.mood-skip:hover {
+  color: var(--moody-text);
+}
+
+.mood-generate {
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .mood-option-inner {
+    height: 130px;
   }
-h3{
-    font-family: sans-serif;
-    padding: 0 10px;
 
-}
-img{
-    height: 90px;
-    width: 90px;
-    position: absolute;
-    bottom: -10px;
-    right: -20px;
-    -moz-transform: rotate(29deg);
-    -webkit-transform: rotate(29deg);
-    -o-transform: rotate(29deg);
-    -ms-transform: rotate(29deg);
-    transform: rotate(29deg);
-}
-
-/* mood list buttons */
-.buttons{
-    margin-top: 3%;
-}
-.generate span{
-    background-color: white;
-    padding: 12px 23px;
-    border-radius: 50px;
-    color: black;
-    font-size: 1em;
-    font-weight: 600;
-}
-.skip span{
-    opacity: 0.8;
-}
-
-span:hover{
-    cursor: pointer;
+  .mood-option img {
+    width: 70px;
+    height: 70px;
+  }
 }

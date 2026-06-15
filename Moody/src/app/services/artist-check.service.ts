@@ -1,86 +1,63 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Observable, of } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { map } from 'rxjs/operators';
-import { JwtHelperService } from '@auth0/angular-jwt';
+import { map, catchError } from 'rxjs/operators';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ArtistCheckService {
-  private jwtHelper: JwtHelperService;
-  constructor(private http: HttpClient) {
-    this.jwtHelper = new JwtHelperService();
-   }
+  private apiUrl = environment.apiUrl;
+  private isBrowser: boolean;
 
+  constructor(
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+  }
+
+  /**
+   * Check if authenticated user is an artist.
+   * GET /api/artist/check
+   */
   check(): Observable<boolean> {
-    const tk = localStorage.getItem('token');
+    if (!this.isBrowser) return of(false);
 
-    // You need to return Observable, even if token is null
-    if (!tk) {
-      return of(false);
-    }
-
-    const token = this.jwtHelper.decodeToken(tk);
-    const username = token.data.username;
-
-    if (!username) {
-      return of(false);
-    }
-
-    var data = {
-      "user": username
-    };
-
-    return this.http.post<any>('http://localhost/Moody/php/CheckArtiste.php', data).pipe(
-      map(response => {
-        if (response.result === "success") {
-          return true;
-        } else {
-          return false;
-        }
-      })
+    return this.http.get<any>(`${this.apiUrl}/artist/check`).pipe(
+      map(response => response.is_artist === true),
+      catchError(() => of(false))
     );
   }
 
+  /**
+   * Delete a song by ID.
+   * DELETE /api/songs/{id}
+   */
   delete(id_song: any): Observable<boolean> {
-    const data = { id: id_song };
-
-    return this.http.post<any>('http://localhost/Moody/php/DeleteSong.php', data).pipe(
-      map(response => {
-        return response.result === true;
+    return this.http.delete<any>(`${this.apiUrl}/songs/${id_song}`).pipe(
+      map(response => response?.result === 'success' || true),
+      catchError(err => {
+        console.error('Delete song error', err);
+        return of(false);
       })
     );
   }
-  
-  
 
-  add(NickName: String): Observable<boolean> {
-    const tk = localStorage.getItem('token');
+  /**
+   * Register as an artist with a nickname.
+   * POST /api/artist/add
+   */
+  add(nickname: string): Observable<boolean> {
+    if (!this.isBrowser) return of(false);
 
-    if (!tk) {
-      return of(false);
-    }
-
-    const token = this.jwtHelper.decodeToken(tk);
-    const username = token.data.username;
-
-    if (!username) {
-      return of(false);
-    }
-
-    var data = {
-      "username": username,
-      "nickname" : NickName
-    };
-
-    return this.http.post<any>('http://localhost/Moody/php/AddArtiste.php', data).pipe(
-      map(response => {
-        if (response.result === "success") {
-          return true;
-        } else {
-          return false;
-        }
+    return this.http.post<any>(`${this.apiUrl}/artist/add`, { nickname }).pipe(
+      map(response => response.result === 'success'),
+      catchError(err => {
+        console.error('Add artist error', err);
+        return of(false);
       })
     );
   }

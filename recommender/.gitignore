@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+data/model.pkl
+data/mappings.pkl
+data/plays.csv

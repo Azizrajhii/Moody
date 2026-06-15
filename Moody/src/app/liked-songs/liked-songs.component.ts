@@ -50,17 +50,19 @@ export class LikedSongsComponent {
   }
 
   fetchSongs(): void {
-    var id=-1;
+    var id=0;
     this.GS.liked().subscribe({
       next: (data: Song[]) => {
         this.TestList = data.map(song => {
           // Create a new object with updated properties
           const updatedSong = {
             ...song,
-            Path: song.url,  // Ensure that the path property is correctly set
+            db_id: song.id,
+            artist_id: song.artist_id,
+            path: song.url,  // Ensure that the path property is correctly set
             artist: song.nickname,
             title: song.name,
-            img: song.cover,
+            img: song.cover || 'assets/img/default-cover.svg',
             id:id++
           };
   
@@ -112,10 +114,12 @@ export class LikedSongsComponent {
     const currentSong = new Song();
     currentSong.id = song.id;
     currentSong.title = song.title;
-    currentSong.path = song.Path;
+    currentSong.path = song.path;
     currentSong.artist = song.artist;
     currentSong.img = song.img;
-    this.musicPlayerService.setSong(currentSong)
+    (currentSong as any).db_id = song.db_id;
+    (currentSong as any).artist_id = song.artist_id;
+    this.musicPlayerService.setSong(currentSong);
   }
 
   navigateWithAuthGuard(song: any): void {
