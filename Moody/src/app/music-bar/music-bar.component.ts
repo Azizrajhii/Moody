@@ -24,6 +24,7 @@ export class MusicBarComponent implements OnInit, OnDestroy {
   ar: any;
   showHeartIcon = true;
   hideHeartIcon = true;
+  hasActiveSong = false;
 
   constructor(
     private musicPlayerService: MusicPlayerServiceService,
@@ -45,9 +46,11 @@ export class MusicBarComponent implements OnInit, OnDestroy {
           console.log('Song received:', song); // DEBUG
           console.log('Song path:', song.path); // DEBUG
           if (song.path == "") {
-            console.log('No path, returning'); // DEBUG
+            console.log('No path, hiding player'); // DEBUG
+            this.hasActiveSong = false;
             return;
           }
+          this.hasActiveSong = true;
           if (!this.audio) this.audio = new Audio(this.currentSong.path);
           if (this.currentSong.id == song.id) {
             if (this.audio.paused) this.audio.play();

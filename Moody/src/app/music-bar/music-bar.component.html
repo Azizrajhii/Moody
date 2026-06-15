@@ -1,4 +1,4 @@
-<div class="player" *ngIf="audio">
+<div class="player" *ngIf="hasActiveSong">
   <div class="player-inner">
     <div class="player-track">
       <img [src]="currentSong.img || 'assets/img/default-cover.svg'" alt="Cover" class="player-cover" width="56" height="56">
