@@ -143,55 +143,8 @@ export class GeneratedSongsComponent implements OnInit, OnDestroy {
   }
 
 
-  //guard
+  // Anyone can listen to the generated playlist; likes and follows still need an account.
   navigateWithAuthGuard(song: any): void {
-    this.authService.isLoggedIn().subscribe((isLoggedIn: boolean) => {
-      if (isLoggedIn) {
-        this.playSong(song);
-      } 
-      else {
-        Swal.fire({
-          title: 'Please Log In to Continue',
-          text: "Confirm if you'd like to listen to songs",
-          icon: 'info',
-          showCancelButton: true,
-          confirmButtonText: 'Log In',
-          cancelButtonText: 'No, cancel !',
-          reverseButtons: true,
-          customClass: 'btn-yellow btn-blue white-text' 
-        }).then((result) => {
-          if (result.isConfirmed) {
-            this.router.navigate(['/login']).then(() => {
-            });
-          } else {
-            Swal.fire('Cancelled', 'You have cancelled the action', 'error');
-          }
-        });
-
-
-        //custom
-        const popup = document.querySelector('.swal2-popup');
-        if (popup) {
-          this.renderer.setStyle(popup, 'background-color', '#1a1626');
-        }
-
-        const confirmButton = document.querySelector('.swal2-confirm');
-        if (confirmButton) {
-          confirmButton.setAttribute('style', 'color: white !important; background: linear-gradient(120deg, #ff8a3d, #ff3d7f, #8b5cf6) !important; outline: none !important; text-decoration: none !important; border-radius: 50px !important;');
-        }
-
-
-        const cancelButton = document.querySelector('.swal2-cancel');
-        if (cancelButton) {
-          cancelButton.setAttribute('style', 'color: white !important; background-color: rgba(255,255,255,0.1) !important; border: none !important; border-radius: 50px !important; text-decoration: none !important');
-        }
-
-        const text = document.querySelector('.swal2-popup .swal2-content');
-        if (text) {
-          text.setAttribute('style', 'color: #f7f4ff !important;');
-        }
-
-      }
-    });
+    this.playSong(song);
   }
 }

@@ -15,10 +15,10 @@ class DemoMusicSeeder extends Seeder
     public function run(): void
     {
         $tracks = [
-            ['Heroes Tonight', 'Janji', 'Janji.mp3', 'ncs-janji.svg', 208, 'HAPPY', 'POP', 'DANCING', 'FAST', 42],
-            ['On & On', 'Cartoon', 'Cartoon.mp3', 'ncs-cartoon.svg', 208, 'NOSTALGIC', 'POP', 'CHILLING', 'MODERATE', 37],
-            ['Force', 'Alan Walker', 'force.mp3', 'ncs-force.svg', 241, 'MOTIVATED', 'ROCK', 'TRAINING', 'FAST', 31],
-            ['Hope', 'Tobu', 'hope.mp3', 'ncs-hope.svg', 285, 'CALM', 'CLASSIC', 'STUDYING', 'SLOW', 25],
+            ['Heroes Tonight', 'Janji', 'Janji.mp3', 'ncs-janji.jpg', 208, 'HAPPY', 'POP', 'DANCING', 'FAST', 42],
+            ['On & On', 'Cartoon', 'Cartoon.mp3', 'ncs-cartoon.jpg', 208, 'NOSTALGIC', 'POP', 'CHILLING', 'MODERATE', 37],
+            ['Force', 'Alan Walker', 'force.mp3', 'ncs-force.jpg', 241, 'MOTIVATED', 'ROCK', 'TRAINING', 'FAST', 31],
+            ['Hope', 'Tobu', 'hope.mp3', 'ncs-hope.jpg', 285, 'CALM', 'CLASSIC', 'STUDYING', 'SLOW', 25],
         ];
 
         $keep = [];

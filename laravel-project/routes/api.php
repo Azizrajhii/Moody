@@ -28,6 +28,7 @@ Route::post('contact',          [ContactController::class, 'send']);
 
 // Public read endpoints
 Route::get('trending',          [SearchController::class, 'trending']);
+Route::post('generate',         [SearchController::class, 'generate']); // guests can build a playlist too
 Route::get('artists',           [ArtistController::class, 'index']);
 Route::get('artists/{artist}',  [ArtistController::class, 'show']);
 Route::get('reviews',           [ReviewController::class, 'index']);
@@ -61,8 +62,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('like/status',  [LikeController::class, 'status']);
     Route::post('likes',        [LikeController::class, 'likedPage']);
 
-    // Search / Generate
-    Route::post('generate', [SearchController::class, 'generate']);
 
     // Reviews (Avis)
     Route::post('reviews',      [ReviewController::class, 'store']);
