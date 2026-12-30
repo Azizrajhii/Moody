@@ -6,8 +6,6 @@ services:
     rootDir: laravel-project
     healthCheckPath: /up
     envVars:
-      - key: APP_KEY
-        sync: false
       - key: APP_URL
         sync: false
       - key: DB_CONNECTION

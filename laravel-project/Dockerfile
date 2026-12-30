@@ -18,6 +18,7 @@ ENV APP_ENV=production APP_DEBUG=false LOG_CHANNEL=stderr \
 
 EXPOSE 10000
 # Migrate, seed the demo data once (when the songs table is empty), then serve.
-CMD php artisan config:cache && php artisan migrate --force \
+CMD if [ -z "$APP_KEY" ]; then export APP_KEY="base64:$(head -c 32 /dev/urandom | base64)"; fi; \
+    php artisan config:cache && php artisan migrate --force \
     && php artisan tinker --execute="exit(\App\Models\Song::count() ? 0 : 1);" || php artisan db:seed --force; \
     php artisan storage:link; php artisan serve --host=0.0.0.0 --port=${PORT:-10000}
