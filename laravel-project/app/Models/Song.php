@@ -35,17 +35,19 @@ class Song extends Model
     /** Full URL for audio file (Angular expects `url`) */
     public function getUrlAttribute(): ?string
     {
-        return $this->path
-            ? Storage::disk('public')->url($this->path)
-            : null;
+        return $this->path ? self::publicUrl($this->path) : null;
     }
 
     /** Full URL for cover image (Angular expects `cover`) */
     public function getCoverAttribute(): ?string
     {
-        return $this->cover_path
-            ? Storage::disk('public')->url($this->cover_path)
-            : null;
+        return $this->cover_path ? self::publicUrl($this->cover_path) : null;
+    }
+
+    /** Absolute URLs and Angular `assets/` paths are served as-is; anything else lives on the public disk. */
+    private static function publicUrl(string $path): string
+    {
+        return preg_match('#^(https?://|assets/)#', $path) ? $path : Storage::disk('public')->url($path);
     }
 
     /** Alias for title (Angular expects `name`) */

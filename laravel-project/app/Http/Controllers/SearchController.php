@@ -13,22 +13,21 @@ class SearchController extends Controller
      */
     public function generate(Request $request)
     {
-        $query = Song::with('artist');
+        // Rank every song by how many of the picked filters it matches, so the
+        // playlist is never empty: exact matches first, then the closest ones.
+        $filters = array_filter($request->only(['mood', 'category', 'activity', 'tempo']));
+        $score = function (Song $song) use ($filters) {
+            $n = 0;
+            foreach ($filters as $field => $value) {
+                if (strcasecmp((string) $song->$field, (string) $value) === 0) $n++;
+            }
+            return $n;
+        };
 
-        if ($request->filled('mood')) {
-            $query->where('mood', $request->mood);
-        }
-        if ($request->filled('category')) {
-            $query->where('category', $request->category);
-        }
-        if ($request->filled('activity')) {
-            $query->where('activity', $request->activity);
-        }
-        if ($request->filled('tempo')) {
-            $query->where('tempo', $request->tempo);
-        }
-
-        $songs = $query->inRandomOrder()->take(20)->get();
+        $songs = Song::with('artist')->get()->shuffle()
+            ->sortByDesc($score)
+            ->take(20)
+            ->values();
 
         return response()->json([
             'result'  => 'success',

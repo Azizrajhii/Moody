@@ -21,4 +21,5 @@ EXPOSE 10000
 CMD if [ -z "$APP_KEY" ]; then export APP_KEY="base64:$(head -c 32 /dev/urandom | base64)"; fi; \
     php artisan config:cache && php artisan migrate --force \
     && php artisan tinker --execute="exit(\App\Models\Song::count() ? 0 : 1);" || php artisan db:seed --force; \
+    php artisan db:seed --class=DemoMusicSeeder --force || true; \
     php artisan storage:link; php artisan serve --host=0.0.0.0 --port=${PORT:-10000}

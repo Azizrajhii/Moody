@@ -38,6 +38,8 @@ class DatabaseSeeder extends Seeder
         // Admin owns a song
         $song3 = Song::create(['title' => 'Admin Track', 'artist_id' => $artist1->id, 'path' => 'songs/admin.mp3']);
 
+        $this->call(DemoMusicSeeder::class);
+
         $this->command->info('Seeded: users, artists, songs, likes, follows');
     }
 }
