@@ -173,55 +173,9 @@ export class TrendingListComponent implements OnInit, OnDestroy {
   }
 
 
+  // Trending is free to stream for everyone; likes and follows still need an account.
   navigateWithAuthGuard(song: any): void {
-    this.authService.isLoggedIn().subscribe((isLoggedIn: boolean) => {
-      if (isLoggedIn) {
-        this.playSong(song);
-      }
-      else {
-        Swal.fire({
-          title: 'Please Log In to Continue',
-          text: "Confirm if you'd like to listen to songs",
-          icon: 'info',
-          showCancelButton: true,
-          confirmButtonText: 'Log In',
-          cancelButtonText: 'No, cancel !',
-          reverseButtons: true,
-          customClass: 'btn-yellow btn-blue white-text'
-        }).then((result) => {
-          if (result.isConfirmed) {
-            this.router.navigate(['/login']).then(() => {
-            });
-          } else {
-            Swal.fire('Cancelled', 'You have cancelled the action', 'error');
-          }
-        });
-
-
-        //custom
-        const popup = this.isBrowser ? document.querySelector('.swal2-popup') : null;
-        if (popup) {
-          this.renderer.setStyle(popup, 'background-color', '#1a1626');
-        }
-
-        const confirmButton = this.isBrowser ? document.querySelector('.swal2-confirm') : null;
-        if (confirmButton) {
-          confirmButton.setAttribute('style', 'color: white !important; background: linear-gradient(120deg, #ff8a3d, #ff3d7f, #8b5cf6) !important; border: none !important; text-decoration: none !important; border-radius: 50px !important;');
-        }
-
-
-        const cancelButton = this.isBrowser ? document.querySelector('.swal2-cancel') : null;
-        if (cancelButton) {
-          cancelButton.setAttribute('style', 'color: white !important; background: linear-gradient(120deg, #ff8a3d, #ff3d7f, #8b5cf6) !important; border: none !important; text-decoration: none !important; border-radius: 50px !important;');
-        }
-
-        const text = this.isBrowser ? document.querySelector('.swal2-popup .swal2-content') : null;
-        if (text) {
-          text.setAttribute('style', 'color: #f7f4ff !important;');
-        }
-
-      }
-    });
+    this.playSong(song);
   }
   NickName() {
     if (this.ArtisteN.valid) {
