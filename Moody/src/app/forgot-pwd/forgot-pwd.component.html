@@ -1,32 +1,29 @@
-<form (ngSubmit)="FUP()" [formGroup]="FUPForm">
-    <div class="container-fluid">
-        <div class="row">
+<section class="form-card-centered">
+  <form (ngSubmit)="FUP()" [formGroup]="FUPForm" class="form-card text-center">
+    <span class="form-badge"><i class="fa-solid fa-key"></i></span>
+    <h1 class="form-title">Forgot your password?</h1>
+    <p class="form-subtitle">No worries — enter your email or username and we'll send you a reset code.</p>
 
-            <!-- title-->
-            <div class="col-12 mt-5">
-                <h1>FORGOT YOUR PASSWORD</h1>
-            </div>
-
-            <!-- send with Email or username accounts-->
-            <div class="col-12 mt-4">
-                <div class="input-group mt-2">
-                    <span>Email or username</span><br>
-                    <input type="text" placeholder="Enter your email" formControlName="email" id="email" name="email">
-                    <small *ngIf="FUPForm?.get('email')?.errors?.['required']">Email or username is required</small>
-                </div>
-                <br>
-                <!-- send button-->
-                <div class="col-12 mt-2 mt-2">
-                    <div class="validate">
-                        <button type="submit" class="login">Send</button><br><br>
-                    </div>
-                </div>
-                <div class="col-12 mt-4 mb-4">
-                    <span class="noAccount">Do you remember your password?</span>
-                    &nbsp;      
-                    <span routerLink="/login" class="signup">Log in here.</span>
-                </div>
-            </div>
-        </div>
+    <div class="field text-start">
+      <label for="email">Email or username</label>
+      <div class="field-control">
+        <i class="fa-regular fa-envelope"></i>
+        <input type="text" placeholder="you@example.com" formControlName="email" id="email" name="email">
+      </div>
+      <small *ngIf="FUPForm.get('email')?.errors?.['required'] && FUPForm.get('email')?.touched">Email or username is required</small>
     </div>
-</form>
+
+    <div class="form-actions">
+      <button type="submit" class="moody-btn moody-btn-primary moody-btn-block">Send code <i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+
+    <ol class="reset-steps" aria-label="Reset progress">
+      <li class="current"></li><li></li><li></li>
+    </ol>
+
+    <div class="form-footer">
+      Remember your password?
+      <span routerLink="/login" class="link-accent">Log in here</span>
+    </div>
+  </form>
+</section>

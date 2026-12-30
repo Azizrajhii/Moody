@@ -3,7 +3,9 @@ import { HeaderBannerComponent } from "../header-banner/header-banner.component"
 import { TrendingListComponent } from '../trending-list/trending-list.component';
 import { Router, RouterLink } from '@angular/router';
 import { GeneratedsongsService } from '../services/generatedsongs.service';
-import { NgFor, NgStyle, NgIf } from '@angular/common';
+import { NgFor, NgIf } from '@angular/common';
+import { PickerComponent, PickerItem } from '../picker/picker.component';
+import { RevealDirective } from '../reveal.directive';
 import { AuthentificationService } from '../services/authentification.service';
 
 @Component({
@@ -11,54 +13,63 @@ import { AuthentificationService } from '../services/authentification.service';
     standalone: true,
     templateUrl: './mood-list.component.html',
     styleUrl: './mood-list.component.css',
-    imports: [HeaderBannerComponent,TrendingListComponent,RouterLink,NgFor,NgStyle,NgIf]
+    imports: [HeaderBannerComponent, TrendingListComponent, PickerComponent, RevealDirective, RouterLink, NgFor, NgIf]
 })
 export class MoodListComponent implements OnInit {
-    moodListTypes=[
+    moodListTypes: PickerItem[] = [
         {
             title:"SAD",
-            path:"../../assets/img/image1.JPG",
-            background_color:"#006450"
+            path:"assets/CoversSrc/whenthepartysover.jpg",
+            background_color:"#3b5bdb",
+            icon:"fa-solid fa-cloud-rain"
         },
         {
             title:"HAPPY",
-            path:"../../assets/img/image2.jpg",
-            background_color:"#1E3264"
+            path:"assets/CoversSrc/HappierThanEver.webp",
+            background_color:"#f59f00",
+            icon:"fa-solid fa-face-laugh-beam"
         },
         {
             title:"ANGRY",
-            path:"../../assets/img/image3.JPG",
-            background_color:"#8400E7"
+            path:"assets/CoversSrc/KillThisLove.jpg",
+            background_color:"#e03131",
+            icon:"fa-solid fa-fire-flame-curved"
         },
         {
             title:"MOTIVATED",
-            path:"../../assets/img/image4.JPG",
-            background_color:"#D84000"
+            path:"assets/CoversSrc/Starboy.png",
+            background_color:"#f76707",
+            icon:"fa-solid fa-bolt"
         },
         {
             title:"NOSTALGIC",
-            path:"../../assets/img/image5.JPG",
-            background_color:"#E1118C"
+            path:"assets/CoversSrc/PinkandWhite.jpg",
+            background_color:"#c2255c",
+            icon:"fa-solid fa-hourglass-half"
         },
         {
             title:"CALM",
-            path:"../../assets/img/image6.JPG",
-            background_color:"#0D73EC"
+            path:"assets/CoversSrc/OceanEyes.jpg",
+            background_color:"#0ca678",
+            icon:"fa-solid fa-water"
         },
         {
             title:"ROMANTIC",
-            path:"../../assets/img/image6.JPG",
-            background_color:"#2D46B9"
+            path:"assets/CoversSrc/CallOutMyName.jpg",
+            background_color:"#e64980",
+            icon:"fa-solid fa-heart"
         },
         {
             title:"RELAXED",
-            path:"../../assets/img/image8.JPG",
-            background_color:"#503750"
+            path:"assets/ProfileImages/billieeilish.jpg",
+            background_color:"#7048e8",
+            icon:"fa-solid fa-mug-hot"
         },
         {
             title:"CONFIDENT",
-            path:"../../assets/img/image9.JPG",
-            background_color:"#E8115B"
+            path:"assets/CoversSrc/HowYouLikeThat.png",
+            background_color:"#9c36b5",
+            icon:"fa-solid fa-crown"
         }
     ]
 
@@ -82,7 +93,6 @@ export class MoodListComponent implements OnInit {
 
     setType(choice:string){
         this.MoodType.collectingSongType("mood",choice);
-        console.log(this.MoodType.songType[0])
     }
 
     loadRecommendations(): void {

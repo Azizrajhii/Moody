@@ -1,42 +1,46 @@
+<section class="artist-hero">
+  <div class="artist-bg" aria-hidden="true">
+    <img src="assets/img/artist-place-background.jpg" alt="">
+  </div>
 
-<div class="container-fluid">
-    <div class="row m-md-4"  >
-
-        <div class="col-md-6">
-            <div class="d-flex flex-column text-light">
-                <div class="p-2 bd-highlight m-md-2">
-                    <h1 class="title">WHERE YOUR MUSIC <br> IS EVERYTHING </h1>
-                </div>
-                <div class="p-2 bd-highlight m-md-2">
-                    <p class="description">Develop your fanbase, build your <br> business, and create the world <br>around your music.</p>
-                </div>
-                <div class="upload-button m-md-2">
-                    <button routerLink="/upload-form" class="btn">Upload Your First Track</button>
-                </div>
-            </div>
-        </div>
-
-       <div class="col-md-6 musicPlayer" style="display: flex;justify-content: center;align-items:center">
-        <div class="loader">
-            <div class="albumcover"></div>
-            <div class="loading">
-              <div class="load"></div>
-              <div class="load"></div>
-              <div class="load"></div>
-              <div class="load"></div>
-              <div class="load"></div>
-              <div class="load"></div>
-              <div class="load"></div>
-              <div class="load"></div>
-              <div class="load"></div>
-              <div class="load"></div>
-              <div class="load"></div>
-              <div class="load"></div>
-              <div class="load"></div>
-            </div>
-        </div>
-       </div>
-
+  <div class="container artist-grid">
+    <div class="artist-copy">
+      <span class="moody-eyebrow">Moody for artists</span>
+      <h1 class="artist-title">Where your music <span class="text-gradient">is everything</span></h1>
+      <p class="artist-desc">Develop your fanbase, build your business and create the world around your music —
+        every upload lands in the moods, genres and activities your listeners pick.</p>
+      <div class="artist-actions">
+        <a routerLink="/upload-form" class="moody-btn moody-btn-primary">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Upload your first track
+        </a>
+        <a routerLink="/" fragment="trending" class="moody-btn moody-btn-secondary">See what's trending</a>
+      </div>
     </div>
-</div>
-  
+
+    <div class="artist-visual" aria-hidden="true">
+      <div class="turntable">
+        <div class="record">
+          <div class="record-label">
+            <img src="assets/CoversSrc/Starboy.png" alt="">
+          </div>
+        </div>
+        <div class="tonearm"></div>
+      </div>
+      <div class="wave">
+        <span *ngFor="let bar of bars; let i = index" [style.--i]="i"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container">
+    <div class="feature-grid">
+      <article class="feature-card moody-card" *ngFor="let feature of features; let i = index" appReveal [revealDelay]="i * 100">
+        <span class="feature-icon"><i [class]="feature.icon"></i></span>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.text }}</p>
+      </article>
+    </div>
+  </div>
+</section>

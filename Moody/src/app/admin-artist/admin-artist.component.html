@@ -1,37 +1,48 @@
-<div class="container mt-5">
-    <table class="table text-light">
-        <thead>
-            <tr>
-                <th scope="col">#</th>
-                <th scope="col">Cover</th>
-                <th scope="col">Name</th>
-                <th scope="col">Date</th>
-                <th scope="col">Update</th>
-                <th scope="col">Delete</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr *ngFor="let item of songList; let i = index">
-                <th scope="row">{{i}}</th>
-                <td>
-                    <img [src]="item.cover" height="55px" width="55px">
-                </td>
-                <td>
-                    <ng-container *ngIf="item.isEditing; else viewMode">
-                        <input type="text" [(ngModel)]="item.editName" class="form-control">
-                    </ng-container>
-                    <ng-template #viewMode>{{item.name}}</ng-template>
-                </td>
-                <td>{{item.date}}</td>
-                <td>
-                    <button class="update" (click)="toggleEdit(item)">
-                        {{ item.isEditing ? 'Save' : 'Edit' }}
-                    </button>
-                </td>
-                <td>
-                    <button class="delete" (click)="Delete(item.id)">Delete</button>
-                </td>
-            </tr>
-        </tbody>
+<section class="admin-page container">
+  <div class="admin-header">
+    <div>
+      <span class="moody-eyebrow">Admin</span>
+      <h1 class="admin-title">Songs</h1>
+      <p class="admin-subtitle">{{ songList.length }} tracks in the catalogue</p>
+    </div>
+  </div>
+
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Song</th>
+          <th scope="col">Date</th>
+          <th scope="col" class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of songList; let i = index" [style.--i]="i">
+          <th scope="row">{{ i + 1 }}</th>
+          <td>
+            <div class="song-cell">
+              <img [src]="item.cover || 'assets/img/default-cover.svg'" width="48" height="48" alt="">
+              <ng-container *ngIf="item.isEditing; else viewMode">
+                <input type="text" [(ngModel)]="item.editName" class="moody-input admin-input">
+              </ng-container>
+              <ng-template #viewMode><span class="song-name">{{item.name}}</span></ng-template>
+            </div>
+          </td>
+          <td class="date-cell">{{item.date}}</td>
+          <td class="text-end">
+            <div class="row-actions">
+              <button class="moody-btn moody-btn-secondary moody-btn-sm" (click)="toggleEdit(item)">
+                <i class="fa-solid" [ngClass]="item.isEditing ? 'fa-check' : 'fa-pen'"></i>
+                {{ item.isEditing ? 'Save' : 'Edit' }}
+              </button>
+              <button class="moody-btn moody-btn-danger moody-btn-sm" (click)="Delete(item.id)">
+                <i class="fa-solid fa-trash"></i> Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
     </table>
-</div>
+  </div>
+</section>

@@ -25,6 +25,9 @@ export class MusicBarComponent implements OnInit, OnDestroy {
   showHeartIcon = true;
   hideHeartIcon = true;
   hasActiveSong = false;
+  isPlaying = false;
+  currentTime = 0;
+  duration = 0;
 
   constructor(
     private musicPlayerService: MusicPlayerServiceService,
@@ -38,6 +41,10 @@ export class MusicBarComponent implements OnInit, OnDestroy {
     this.ar = this.currentSong.artist;
     if (this.isBrowser) {
       this.audio = new Audio();
+      this.audio.addEventListener('timeupdate', () => this.currentTime = this.audio?.currentTime ?? 0);
+      this.audio.addEventListener('loadedmetadata', () => this.duration = this.audio?.duration ?? 0);
+      this.audio.addEventListener('play', () => this.isPlaying = true);
+      this.audio.addEventListener('pause', () => this.isPlaying = false);
       this.musicPlayerService.getSong()
         .pipe(
           takeUntil(this.$destroy)
@@ -204,6 +211,25 @@ export class MusicBarComponent implements OnInit, OnDestroy {
       return;
     }
     this.audio.volume = event.target.value;
+  }
+
+  get progress(): number {
+    return this.duration ? (this.currentTime / this.duration) * 100 : 0;
+  }
+
+  //jump to a position with the progress bar
+  seek(event: any) {
+    if (!this.isBrowser || !this.audio || !this.duration) {
+      return;
+    }
+    this.audio.currentTime = (event.target.value / 100) * this.duration;
+  }
+
+  formatTime(seconds: number): string {
+    if (!seconds || !isFinite(seconds)) return '0:00';
+    const minutes = Math.floor(seconds / 60);
+    const rest = Math.floor(seconds % 60).toString().padStart(2, '0');
+    return `${minutes}:${rest}`;
   }
 
   //play the song when click on any song 

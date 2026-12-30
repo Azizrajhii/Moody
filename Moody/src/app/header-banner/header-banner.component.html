@@ -1,20 +1,69 @@
-<div class="hero-banner">
-  <div class="hero-overlay"></div>
+<header class="hero" [class.hero-compact]="compact">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="assets/img/header-banner.png" alt="">
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-orb orb-1" aria-hidden="true"></div>
+  <div class="hero-orb orb-2" aria-hidden="true"></div>
+
   <div class="hero-content container">
-    <div class="row justify-content-center">
-      <div class="col-lg-7 col-md-9 text-center">
-        <p class="hero-eyebrow">Personalized music experience</p>
-        <h1 class="hero-title">Get songs based on <span class="hero-highlight">your mood</span></h1>
-        <p class="hero-desc">Discover a constantly expanding mix of music from emerging and major artists around the world.</p>
-        <div class="hero-search">
-          <i class="fa-solid fa-face-smile hero-search-icon"></i>
-          <input type="text" class="hero-input" placeholder="How are you feeling today?">
+    <div class="hero-copy">
+      <span class="moody-eyebrow">Personalized music experience</span>
+      <h1 class="hero-title">
+        Music that matches
+        <span class="hero-highlight text-gradient">your mood</span>
+      </h1>
+      <p class="hero-desc" *ngIf="!compact">
+        Tell us how you feel, what you're doing and the tempo you crave —
+        Moody builds the perfect playlist from emerging and major artists around the world.
+      </p>
+
+      <div class="hero-actions">
+        <a class="moody-btn moody-btn-primary" routerLink="/" fragment="moods">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Find my vibe
+        </a>
+        <a class="moody-btn moody-btn-secondary" routerLink="/" fragment="trending">
+          <i class="fa-solid fa-fire"></i> Trending now
+        </a>
+      </div>
+
+      <div class="hero-proof" *ngIf="!compact">
+        <div class="hero-avatars">
+          <img src="assets/img/weeknd.jpg" alt="">
+          <img src="assets/ProfileImages/billieeilish.jpg" alt="">
+          <img src="assets/img/samara.jpeg" alt="">
+          <img src="assets/ProfileImages/lalisa.jpg" alt="">
         </div>
-        <div class="hero-actions">
-          <button class="moody-btn moody-btn-primary" routerLink="/mood-list">Explore</button>
-          <a class="moody-btn moody-btn-secondary" href="#trending">Trending</a>
-        </div>
+        <p><strong>Hundreds of tracks</strong> for 9 moods, 9 genres &amp; 9 activities</p>
       </div>
     </div>
+
+    <div class="hero-stack" *ngIf="!compact" aria-hidden="true">
+      <div class="stack-card card-back">
+        <img src="assets/CoversSrc/HappierThanEver.webp" alt="">
+      </div>
+      <div class="stack-card card-mid">
+        <img src="assets/CoversSrc/Starboy.png" alt="">
+      </div>
+      <div class="stack-card card-front">
+        <img src="assets/CoversSrc/PinkandWhite.jpg" alt="">
+        <div class="stack-now">
+          <div class="eq"><span></span><span></span><span></span><span></span><span></span></div>
+          <div>
+            <small>Now vibing</small>
+            <strong>Pink + White</strong>
+          </div>
+        </div>
+      </div>
+      <div class="stack-vinyl"></div>
+    </div>
   </div>
-</div>
+
+  <div class="hero-ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <ng-container *ngFor="let pass of [0, 1]">
+        <span *ngFor="let mood of moods">{{ mood }} <i class="fa-solid fa-asterisk"></i></span>
+      </ng-container>
+    </div>
+  </div>
+</header>

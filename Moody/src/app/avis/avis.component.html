@@ -1,41 +1,44 @@
-<div class="container-fluid" style="padding: 20px 20px;">
-    <div class="container-fluid pt-4 text-light" style="background-color: #121212; padding-bottom: 50px;">
+<section class="avis-page container">
+  <div class="avis-header text-center">
+    <span class="moody-eyebrow">Reviews</span>
+    <h1 class="avis-title">What our <span class="text-gradient">listeners</span> say</h1>
+    <p class="moody-section-subtitle">Real words from the Moody community. Add yours below.</p>
+  </div>
 
-        <h1 class="h1 title pb-2 text-center">WHAT DO OUR USERS SAY</h1>
+  <div class="avis-layout">
+    <form class="form-card avis-form" (ngSubmit)="Add_Avis()" [formGroup]="avis">
+      <h2 class="form-title">Rate Moody</h2>
+      <p class="form-subtitle">How's your experience so far?</p>
 
-        <div class="row justify-content-center avis-form ">
-                <div class="form-container">
-                    <h5 class="rating-title text-center"> Rate Moody</h5>
-                    <form class="form" (ngSubmit)="Add_Avis()" [formGroup]="avis">
-                        <div class="form-group">
-                            <label for="message">Description :</label>
-                            <textarea required="" cols="50" rows="10" id="message" name="message" formControlName="message"></textarea>
-                        </div>
-                        <div class="star-rating">
-                            <button *ngFor="let star of stars; index as i" type="button" (click)="rate(i)"
-                                [class.filled]="i < rating" [attr.aria-label]="'Rate ' + (i + 1) + ' out of 5'">★
-                            </button>
-                        </div>
-                        <button type="submit" class="form-submit-btn">Post</button>
-                    </form>
-                </div>
-        </div>
+      <div class="star-rating" role="radiogroup" aria-label="Rating">
+        <button *ngFor="let star of stars; index as i" type="button" (click)="rate(i)"
+          [class.filled]="i < rating" [attr.aria-label]="'Rate ' + (i + 1) + ' out of 5'">
+          <i class="fa-solid fa-star"></i>
+        </button>
+      </div>
 
-        <div class="row justify-content-center ">
-            <figure *ngFor="let item of Avis" class="snip1533">
-                <figcaption>
-                    <blockquote>
-                        <p>{{ item.message }}</p>
-                    </blockquote>
-                    <h3>{{ item.username }}</h3>
-                    <div>
-                        <span *ngFor="let filled of displayStars(item.avis); let i = index">
-                            <span [class.filled]="filled">★</span>
-                        </span>
-                    </div>
-                </figcaption>
-            </figure>
-        </div>
+      <div class="field">
+        <label for="message">Your review</label>
+        <textarea required rows="5" id="message" name="message" formControlName="message" placeholder="Tell us what you love..."></textarea>
+      </div>
 
+      <button type="submit" class="moody-btn moody-btn-primary moody-btn-block">Post review <i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+
+    <div class="review-grid">
+      <figure *ngFor="let item of Avis; let i = index" class="review-card" [style.--i]="i">
+        <i class="fa-solid fa-quote-left review-quote"></i>
+        <blockquote>{{ item.message }}</blockquote>
+        <figcaption>
+          <span class="review-avatar">{{ (item.username || '?').charAt(0) }}</span>
+          <div>
+            <strong>{{ item.username }}</strong>
+            <div class="review-stars">
+              <i *ngFor="let filled of displayStars(item.avis)" class="fa-solid fa-star" [class.filled]="filled"></i>
+            </div>
+          </div>
+        </figcaption>
+      </figure>
     </div>
-</div>
+  </div>
+</section>

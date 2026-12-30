@@ -54,40 +54,40 @@ export class DashboardComponent implements OnInit {
       {
         number: this.totalUsers,
         about: "Total Users",
-        icon: "fa-solid fa-user-plus p-2",
-        cardColor: "#3498db",
+        icon: "fa-solid fa-user-plus",
+        cardColor: "linear-gradient(135deg, #1c7ed6, #8b5cf6)",
         buttonColor: "#2980b9",
         link: "/dashboard"
       },
       {
         number: this.totalArtists,
         about: "Total Artists",
-        icon: "fa-solid fa-palette p-2",
-        cardColor: "#f1c40f",
+        icon: "fa-solid fa-palette",
+        cardColor: "linear-gradient(135deg, #ff8a3d, #f59f00)",
         buttonColor: "#f39c12",
         link: "/dashboard"
       },
       {
         number: this.totalSongs,
         about: "Total Songs",
-        icon: "fa-solid fa-music p-2",
-        cardColor: "#e84118",
+        icon: "fa-solid fa-music",
+        cardColor: "linear-gradient(135deg, #ff3d7f, #ff8a3d)",
         buttonColor: "#c23616",
         link: "/adminArtist"
       },
       {
         number: 7, // Static or we could count general reviews if desired
         about: "Users avis",
-        icon: "fa-solid fa-comment p-2",
-        cardColor: "#2ecc71",
+        icon: "fa-solid fa-comment",
+        cardColor: "linear-gradient(135deg, #0ca678, #2ee6d6)",
         buttonColor: "#27ae60",
         link: "/avis"
       },
       {
         number: 5,
         about: "Moody Pages ",
-        icon: "fa-solid fa-screwdriver-wrench p-2",
-        cardColor: "#e056fd",
+        icon: "fa-solid fa-screwdriver-wrench",
+        cardColor: "linear-gradient(135deg, #8b5cf6, #ff3d7f)",
         buttonColor: "#be2edd",
         link: "/"
       }

@@ -7,12 +7,12 @@ import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import Swal from 'sweetalert2';
 import { AuthentificationService } from '../services/authentification.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-liked-songs',
   standalone: true,
-  imports: [NgFor,NgIf],
+  imports: [NgFor, NgIf, RouterLink],
   templateUrl: './liked-songs.component.html',
   styleUrl: './liked-songs.component.css'
 })
@@ -75,8 +75,6 @@ export class LikedSongsComponent {
     
   }
 
-  AllSongs = document.getElementsByClassName("card");
-  song = new Audio();
   currentSongIndex: number = -1;
 
   //initialisation of music volume
@@ -93,6 +91,7 @@ export class LikedSongsComponent {
 
   //if there is a played song keep the play button for all  the other songs
   MouseHover(song: any) {
+    if (typeof document === 'undefined') return;
     if (song.id == this.currentSong.id) {
       const iconElement = document.getElementById(song.id)?.children[0];
       if (iconElement) {
@@ -103,7 +102,8 @@ export class LikedSongsComponent {
 
   //if there is a played song keep the pause button for all  the other songs
   MouseLeave(index: number) {
-    var iconElement = Array.from(this.AllSongs)[index].children[2].children[0];
+    if (typeof document === 'undefined') return;
+    const iconElement = document.getElementById(String(this.songList1[index]?.id))?.children[0];
     if (iconElement) {
       iconElement.className = "fa-solid fa-play";
     }
@@ -150,23 +150,23 @@ export class LikedSongsComponent {
         //custom
         const popup = document.querySelector('.swal2-popup');
         if (popup) {
-          this.renderer.setStyle(popup, 'background-color', 'white');
+          this.renderer.setStyle(popup, 'background-color', '#1a1626');
         }
 
         const confirmButton = document.querySelector('.swal2-confirm');
         if (confirmButton) {
-          confirmButton.setAttribute('style', 'color: black !important; background-color: #FFD700 !important; border: none !important; text-decoration: none !important; border-radius: 50px !important;');
+          confirmButton.setAttribute('style', 'color: white !important; background: linear-gradient(120deg, #ff8a3d, #ff3d7f, #8b5cf6) !important; border: none !important; text-decoration: none !important; border-radius: 50px !important;');
         }
 
 
         const cancelButton = document.querySelector('.swal2-cancel');
         if (cancelButton) {
-          cancelButton.setAttribute('style', 'color: white !important; background-color: black !important; border: none !important; border-radius: 50px !important; text-decoration: none !important');
+          cancelButton.setAttribute('style', 'color: white !important; background-color: rgba(255,255,255,0.1) !important; border: none !important; border-radius: 50px !important; text-decoration: none !important');
         }
 
         const text = document.querySelector('.swal2-popup .swal2-content');
         if (text) {
-          text.setAttribute('style', 'color: black !important;');
+          text.setAttribute('style', 'color: #f7f4ff !important;');
         }
 
       }

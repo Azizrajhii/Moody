@@ -1,89 +1,69 @@
-.page-section {
-  padding: 1.5rem;
+.recommendations-message,
+.recommendations-error {
+  padding: 1rem 0 2rem;
 }
 
-.mood-section {
-  background: var(--moody-bg);
-}
-
-.section-header {
-  margin-bottom: 2rem;
-}
-
-.mood-grid {
-  gap: 0.5rem;
-}
-
-.mood-option {
-  padding: 0.5rem;
-  cursor: pointer;
-}
-
-.mood-option-inner {
-  position: relative;
-  height: 160px;
-  background: var(--mood-color, #d84000);
-  border-radius: var(--moody-radius-md);
-  overflow: hidden;
-  padding: 1rem;
-  transition: transform var(--moody-transition), box-shadow var(--moody-transition);
-}
-
-.mood-option:hover .mood-option-inner {
-  transform: scale(1.03);
-  box-shadow: var(--moody-shadow);
-}
-
-.mood-label {
-  color: white;
-  font-weight: 700;
-  font-size: 1rem;
-  margin: 0;
-  position: relative;
-  z-index: 1;
-}
-
-.mood-option img {
-  position: absolute;
-  bottom: -12px;
-  right: -16px;
-  width: 90px;
-  height: 90px;
-  transform: rotate(25deg);
-  opacity: 0.9;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
-}
-
-.mood-actions {
-  margin-top: 2.5rem;
+.reco-banner {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
+  gap: 2rem;
+  padding: 1.75rem 2rem;
+  border-radius: var(--moody-radius-lg);
+  border: 1px solid var(--moody-border);
+  background:
+    var(--moody-gradient-soft),
+    var(--moody-surface);
+  overflow: hidden;
 }
 
-.mood-skip {
+.reco-art {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.reco-art img {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid var(--moody-surface);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  margin-left: -18px;
+  transition: transform 0.5s var(--moody-ease);
+}
+
+.reco-art img:first-child {
+  margin-left: 0;
+  transform: rotate(-8deg);
+}
+
+.reco-art img:last-child {
+  transform: rotate(8deg);
+}
+
+.reco-banner:hover .reco-art img {
+  transform: translateY(-6px) rotate(0);
+}
+
+.reco-copy {
+  flex: 1;
+}
+
+.reco-copy h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0 0 0.35rem;
+}
+
+.reco-copy p {
+  margin: 0;
   color: var(--moody-text-muted);
-  font-weight: 500;
-  cursor: pointer;
-  transition: color var(--moody-transition);
 }
 
-.mood-skip:hover {
-  color: var(--moody-text);
-}
-
-.mood-generate {
-  cursor: pointer;
-}
-
-@media (max-width: 768px) {
-  .mood-option-inner {
-    height: 130px;
-  }
-
-  .mood-option img {
-    width: 70px;
-    height: 70px;
+@media (max-width: 767.98px) {
+  .reco-banner {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.25rem;
   }
 }

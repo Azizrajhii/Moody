@@ -1,4 +1,4 @@
-import { NgClass, NgFor, NgIf, isPlatformBrowser } from '@angular/common';
+import { DecimalPipe, NgClass, NgFor, NgIf, isPlatformBrowser } from '@angular/common';
 import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID, Renderer2 } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Event as RouterEvent, NavigationEnd, Router, RouterLink } from '@angular/router';
@@ -16,7 +16,7 @@ import { GeneratedsongsService } from '../services/generatedsongs.service';
 @Component({
   selector: 'app-trending-list',
   standalone: true,
-  imports: [NgFor, NgClass, NgIf, RouterLink, FormsModule, ReactiveFormsModule],
+  imports: [NgFor, NgClass, NgIf, DecimalPipe, RouterLink, FormsModule, ReactiveFormsModule],
   templateUrl: './trending-list.component.html',
   styleUrl: './trending-list.component.css',
 
@@ -201,23 +201,23 @@ export class TrendingListComponent implements OnInit, OnDestroy {
         //custom
         const popup = this.isBrowser ? document.querySelector('.swal2-popup') : null;
         if (popup) {
-          this.renderer.setStyle(popup, 'background-color', 'white');
+          this.renderer.setStyle(popup, 'background-color', '#1a1626');
         }
 
         const confirmButton = this.isBrowser ? document.querySelector('.swal2-confirm') : null;
         if (confirmButton) {
-          confirmButton.setAttribute('style', 'color: black !important; background-color: #FFD700 !important; border: none !important; text-decoration: none !important; border-radius: 50px !important;');
+          confirmButton.setAttribute('style', 'color: white !important; background: linear-gradient(120deg, #ff8a3d, #ff3d7f, #8b5cf6) !important; border: none !important; text-decoration: none !important; border-radius: 50px !important;');
         }
 
 
         const cancelButton = this.isBrowser ? document.querySelector('.swal2-cancel') : null;
         if (cancelButton) {
-          cancelButton.setAttribute('style', 'color: black !important; background-color: #FFD700 !important; border: none !important; text-decoration: none !important; border-radius: 50px !important;');
+          cancelButton.setAttribute('style', 'color: white !important; background: linear-gradient(120deg, #ff8a3d, #ff3d7f, #8b5cf6) !important; border: none !important; text-decoration: none !important; border-radius: 50px !important;');
         }
 
         const text = this.isBrowser ? document.querySelector('.swal2-popup .swal2-content') : null;
         if (text) {
-          text.setAttribute('style', 'color: black !important;');
+          text.setAttribute('style', 'color: #f7f4ff !important;');
         }
 
       }

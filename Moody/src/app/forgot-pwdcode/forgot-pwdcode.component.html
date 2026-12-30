@@ -1,29 +1,27 @@
-<!---->
-<form (ngSubmit)="CodeF()" [formGroup]="CodeC">
-    <div class="container-fluid">
-        <div class="row">
+<section class="form-card-centered">
+  <form (ngSubmit)="CodeF()" [formGroup]="CodeC" class="form-card text-center">
+    <span class="form-badge"><i class="fa-solid fa-envelope-open-text"></i></span>
+    <h1 class="form-title">Check your inbox</h1>
+    <p class="form-subtitle">We sent you a verification code. Enter it below to continue.</p>
 
-            <!-- title-->
-            <div class="col-12 mt-5">
-                <h1>Confirme your code</h1>
-            </div>
-
-            <!-- Log in with social media accounts-->
-            <div class="col-12 mt-4">
-                <div class="input-group mt-2">
-                    <span>code</span><br>
-                    <input type="text" placeholder="Enter your code" formControlName="code" name="code" id="code">
-                    <small *ngIf="CodeC?.get('code')?.errors?.['required']">Code is required</small>
-                    <small *ngIf="CodeC?.get('code')?.invalid">Code Incorrect</small>
-                </div>
-                <br>
-                <!-- log in button-->
-                <div class="col-12 mt-2 mt-2">
-                    <div class="validate">
-                        <button type="submit" class="login">Confirme</button><br><br>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="field text-start">
+      <label for="code">Verification code</label>
+      <div class="field-control">
+        <i class="fa-solid fa-hashtag"></i>
+        <input type="text" placeholder="Enter your code" formControlName="code" name="code" id="code" class="code-input" autocomplete="one-time-code">
+      </div>
+      <ng-container *ngIf="CodeC.get('code')?.touched">
+        <small *ngIf="CodeC.get('code')?.errors?.['required']">Code is required</small>
+        <small *ngIf="CodeC.get('code')?.invalid && !CodeC.get('code')?.errors?.['required']">Code incorrect</small>
+      </ng-container>
     </div>
-</form>
+
+    <div class="form-actions">
+      <button type="submit" class="moody-btn moody-btn-primary moody-btn-block">Confirm <i class="fa-solid fa-check"></i></button>
+    </div>
+
+    <ol class="reset-steps" aria-label="Reset progress">
+      <li class="done"></li><li class="current"></li><li></li>
+    </ol>
+  </form>
+</section>

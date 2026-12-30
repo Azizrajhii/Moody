@@ -1,21 +1,36 @@
-<div id="trending" class="container-fluid" style="padding: 20px;">
-    <div class="container-fluid text-center pt-3 text-light" style="background-color: #121212;padding-bottom: 50px;">
-        <!-- Component title-->
-        <h5 class="h2 title  p-4">Your Liked Songs</h5>
+<section class="liked-hero">
+  <div class="container liked-hero-inner">
+    <div class="liked-cover" aria-hidden="true">
+      <i class="fa-solid fa-heart"></i>
+    </div>
+    <div>
+      <span class="moody-eyebrow">Playlist</span>
+      <h1 class="liked-title">Liked songs</h1>
+      <p class="liked-count">{{ songList1.length }} {{ songList1.length === 1 ? 'song' : 'songs' }} you love, all in one place</p>
+    </div>
+  </div>
+</section>
 
-        <!--  First song list of the componenet -->
-        <div class="row">
-            <div id="song" *ngFor="let item of songList1;let i = index" class="col-md-3 col-xl-2 col-6 mt-4">
-                    <div class="card" (click)="navigateWithAuthGuard(item)" (mouseenter)="MouseHover(item)"
-                        (mouseleave)="MouseLeave(i)">
-                        <img [src]="item.img" alt="song">
-                        <div class="card-body ">
-                            <h5 class="card-title">{{item.title}}</h5>
-                            <p class="card-text truncate-multiline">{{item.artist}}</p>
-                        </div>
-                        <span [id]="item.id"><i id="play" class="fa-solid fa-play"></i></span>
-                    </div>
-            </div>
+<section class="page-section pt-4">
+  <div class="container">
+    <div class="song-grid" *ngIf="songList1.length; else noSongs">
+      <div *ngFor="let item of songList1; let i = index" class="card song-card" [style.--i]="i"
+        (click)="navigateWithAuthGuard(item)" (mouseenter)="MouseHover(item)" (mouseleave)="MouseLeave(i)">
+        <div class="song-cover-wrap">
+          <img [src]="item.img" [alt]="item.title" width="160" height="160" loading="lazy">
+          <span class="play-btn" [id]="item.id"><i class="fa-solid fa-play"></i></span>
         </div>
-</div>
+        <h5 class="song-title">{{item.title}}</h5>
+        <p class="song-artist">{{item.artist}}</p>
+      </div>
+    </div>
 
+    <ng-template #noSongs>
+      <div class="empty-state">
+        <i class="fa-regular fa-heart"></i>
+        <p>Songs you like will appear here. Tap the heart in the player to save one.</p>
+        <a class="moody-btn moody-btn-primary moody-btn-sm" routerLink="/" fragment="trending">Discover music</a>
+      </div>
+    </ng-template>
+  </div>
+</section>

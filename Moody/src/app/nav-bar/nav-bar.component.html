@@ -1,12 +1,13 @@
-<nav class="moody-nav navbar navbar-expand-lg navbar-dark">
-  <div class="container-fluid moody-nav-inner">
+<nav class="moody-nav navbar navbar-expand-lg navbar-dark" [class.scrolled]="scrolled">
+  <div class="container moody-nav-inner">
     <a class="navbar-brand moody-logo" routerLink="/">
+      <img src="assets/img/sol-key.png" alt="" class="moody-logo-mark" width="34" height="34">
       <span class="moody-logo-text">MOODY</span>
     </a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+    <button class="navbar-toggler moody-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
       aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+      <span></span><span></span><span></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
@@ -15,10 +16,13 @@
           <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#trending">Trending</a>
+          <a class="nav-link" routerLink="/" fragment="trending">Trending</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/likedsongs" routerLinkActive="active">Liked Songs</a>
+          <a class="nav-link" routerLink="/artist-place" routerLinkActive="active">For artists</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/likedsongs" routerLinkActive="active">Liked songs</a>
         </li>
       </ul>
 
@@ -48,7 +52,7 @@
             <a class="nav-link moody-link-muted" routerLink="/signup">Sign up</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link moody-btn-login" routerLink="/login">Log in</a>
+            <a class="moody-btn moody-btn-primary moody-btn-sm moody-btn-login" routerLink="/login">Log in</a>
           </li>
         </ng-template>
       </ul>

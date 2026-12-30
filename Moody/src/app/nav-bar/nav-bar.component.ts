@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthentificationService } from '../services/authentification.service';
 import { Observable } from 'rxjs';
@@ -37,6 +37,12 @@ export class NavBarComponent implements OnInit {
   }
 
   isUserMenuOpen: boolean = false;
+  scrolled = false;
+
+  @HostListener('window:scroll')
+  onWindowScroll() {
+    this.scrolled = window.scrollY > 24;
+  }
 
   toggleUserMenu() {
     this.isUserMenuOpen = !this.isUserMenuOpen;

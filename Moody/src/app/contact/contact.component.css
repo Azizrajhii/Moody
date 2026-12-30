@@ -1,98 +1,81 @@
-.container-fluid {
-    background-image: url('../../assets/img/artist-place-background.jpg');
-    display: flex;
-    justify-content: center;
-    color: white;
-    padding: 40px 0;
-    font-family: Circular 'sans-serif';
-}
-.row {
-    background-color: #121212;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 80%; 
-    max-width: 750px;
-    margin: auto;
-    padding: 20px;
+.contact-page {
+  padding: calc(var(--moody-nav-height) + 4rem) 0 4rem;
 }
 
-.col-12 {
-    text-align: center;
-    margin-bottom: 15px;
-}
-.input-group {
-    width: 100%;
-    max-width: 300px; 
-    margin: 5px auto;
-    text-align: left;
-}
-/*----------------------input label -----------------------------*/
-.input-group span {
-    margin-bottom: 5px;
-    color: white;
-    font-size: 0.875rem;
-    font-weight: 700;
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 4rem;
+  align-items: center;
 }
 
-/*----------------------------input------------------------------ */
-.input-group input,textarea{
-    width: 100%;
-    padding: 10px;
-    background-color: transparent;
-    border: 1px solid #727272;
-    border-radius: 5px!important;
-    color: white;
-}
-.input-group input:hover{
-    border: 1px solid white;
-}
-.input-group input::placeholder,textarea::placeholder{
-    font-weight:600;
-    font-size: 0.90rem;
+.contact-info > * {
+  animation: moody-fade-up 0.8s var(--moody-ease) both;
 }
 
+.contact-info > :nth-child(2) { animation-delay: 0.08s; }
+.contact-info > :nth-child(3) { animation-delay: 0.16s; }
+.contact-info > :nth-child(4) { animation-delay: 0.24s; }
 
-
-/* -----------------------------login button-------------------- */
-.validate .send{
-    width: 100%;
-    max-width: 300px; 
-    padding: 10px 0;
-    border: none;
-    border-radius: 50px;
-    font-weight: 600;
-    background-color: #FFD700;
-}
-.validate .send:hover{
-    font-weight: 700;
-    scale: 1.05;
-    box-shadow: none;
+.contact-title {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  margin: 1.2rem 0 1rem;
 }
 
-.validate span, .signup{
-    text-decoration: underline;
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-.validate span:hover, .signup:hover{
-    color: #FFD700;
-    cursor: pointer;
-}
-.noAccount{
-    opacity: 0.7;
-    font-size: 0.9rem;
-}
-small{
-    color: red;
+.contact-lead {
+  color: var(--moody-text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 440px;
 }
 
-/* media quey */
-@media (max-width: 768px) {
-    .row {
-        width: 100%; 
-        max-width: 750px;
-        padding: 0;
-    }
-    
+.contact-points {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-points li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.contact-points li > span {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--moody-gradient-soft);
+  border: 1px solid var(--moody-border-strong);
+  color: var(--moody-pink);
+}
+
+.contact-points strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.contact-points p {
+  margin: 0;
+  color: var(--moody-text-muted);
+  font-size: 0.9rem;
+}
+
+.form-card {
+  max-width: none;
+}
+
+@media (max-width: 991.98px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
 }

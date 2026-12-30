@@ -10,7 +10,7 @@ import { FUPService } from '../services/fup.service';
 @Component({
   selector: 'app-forgot-pwd',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './forgot-pwd.component.html',
   styleUrl: './forgot-pwd.component.css'
 })

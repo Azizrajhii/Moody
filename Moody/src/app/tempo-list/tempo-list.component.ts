@@ -1,46 +1,48 @@
 import { Component } from '@angular/core';
 import { HeaderBannerComponent } from "../header-banner/header-banner.component";
 import { TrendingListComponent } from '../trending-list/trending-list.component';
-import { RouterLink } from '@angular/router';
 import { GeneratedsongsService } from '../services/generatedsongs.service';
-import { NgFor, NgStyle } from '@angular/common';
+import { PickerComponent, PickerItem } from '../picker/picker.component';
 
 @Component({
   selector: 'app-thempo-list',
   standalone: true,
-  imports: [HeaderBannerComponent,TrendingListComponent,RouterLink,NgFor,NgStyle],
+  imports: [HeaderBannerComponent, TrendingListComponent, PickerComponent],
   templateUrl: './tempo-list.component.html',
   styleUrl: './tempo-list.component.css'
 })
 export class ThempoListComponent {
-  tempoListTypes=[
-    {
-        title:"FAST",
-        path:"../../assets/img/image1.JPG",
-        background_color:"#006450"
-    },
-    {
-        title:"MODERATE",
-        path:"../../assets/img/image2.jpg",
-        background_color:"#1E3264"
-    },
-    {
-        title:"SLOW",
-        path:"../../assets/img/image3.JPG",
-        background_color:"#8400E7"
-    },
-    {
-        title:"VARIED",
-        path:"../../assets/img/image4.JPG",
-        background_color:"#D84000"
-    }
-]
+  tempoListTypes: PickerItem[] = [
+      {
+          title:"FAST",
+          path:"assets/img/image3.JPG",
+          background_color:"#ff3d7f",
+          icon:"fa-solid fa-gauge-high"
+      },
+      {
+          title:"MODERATE",
+          path:"assets/CoversSrc/BlindingLights.jpg",
+          background_color:"#f76707",
+          icon:"fa-solid fa-wave-square"
+      },
+      {
+          title:"SLOW",
+          path:"assets/CoversSrc/OceanEyes.jpg",
+          background_color:"#1c7ed6",
+          icon:"fa-solid fa-feather"
+      },
+      {
+          title:"VARIED",
+          path:"assets/CoversSrc/everythingiwanted.jpg",
+          background_color:"#7048e8",
+          icon:"fa-solid fa-shuffle"
+      }
+  ]
 
 constructor(public tempoList:GeneratedsongsService){
 }
 setType(choice:string){
     this.tempoList.collectingSongType("tempo",choice);
-    console.log(this.tempoList.songType[0])
 }
 
 }

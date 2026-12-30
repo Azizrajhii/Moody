@@ -1,35 +1,39 @@
-<!---->
-<form (ngSubmit)="PWD()" [formGroup]="PWDForm">
-    <div class="container-fluid">
-        <div class="row">
+<section class="form-card-centered">
+  <form (ngSubmit)="PWD()" [formGroup]="PWDForm" class="form-card text-center">
+    <span class="form-badge"><i class="fa-solid fa-shield-halved"></i></span>
+    <h1 class="form-title">Reset your password</h1>
+    <p class="form-subtitle">Choose a new password you haven't used before.</p>
 
-            <!-- title-->
-            <div class="col-12 mt-5">
-                <h1>Reset your password</h1>
-            </div>
-
-            <!-- Log in with social media accounts-->
-            <div class="col-12 mt-4">
-                <div class="input-group mt-2">
-                    <span>New Password</span><br>
-                    <input type="text" placeholder="Enter your Password" formControlName="pwd" name="pwd" id="pwd">
-                    <small *ngIf="PWDForm?.get('pwd')?.errors?.['required']">Password is required</small>
-                    <small *ngIf="PWDForm?.get('pwd')?.invalid">Password Incorrect</small>
-                </div>
-                <div class="input-group mt-2">
-                    <span>Confirme new Password</span><br>
-                    <input type="text" placeholder="Repete your Password" formControlName="cpwd" name="cpwd" id="cpwd">
-                    <small *ngIf="PWDForm?.get('cpwd')?.errors?.['required']">Password is required</small>
-                    <small *ngIf="PWDForm?.get('cpwd')?.invalid">Password Incorrect</small>
-                </div>
-                <br>
-                <!-- log in button-->
-                <div class="col-12 mt-2 mt-2">
-                    <div class="validate">
-                        <button type="submit" class="login">Change password</button><br><br>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="field text-start">
+      <label for="pwd">New password</label>
+      <div class="field-control">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" placeholder="Enter your new password" formControlName="pwd" name="pwd" id="pwd" autocomplete="new-password">
+      </div>
+      <ng-container *ngIf="PWDForm.get('pwd')?.touched">
+        <small *ngIf="PWDForm.get('pwd')?.errors?.['required']">Password is required</small>
+        <small *ngIf="PWDForm.get('pwd')?.invalid && !PWDForm.get('pwd')?.errors?.['required']">Password incorrect</small>
+      </ng-container>
     </div>
-</form>
+
+    <div class="field text-start">
+      <label for="cpwd">Confirm new password</label>
+      <div class="field-control">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" placeholder="Repeat your new password" formControlName="cpwd" name="cpwd" id="cpwd" autocomplete="new-password">
+      </div>
+      <ng-container *ngIf="PWDForm.get('cpwd')?.touched">
+        <small *ngIf="PWDForm.get('cpwd')?.errors?.['required']">Password is required</small>
+        <small *ngIf="PWDForm.get('cpwd')?.invalid && !PWDForm.get('cpwd')?.errors?.['required']">Password incorrect</small>
+      </ng-container>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="moody-btn moody-btn-primary moody-btn-block">Change password</button>
+    </div>
+
+    <ol class="reset-steps" aria-label="Reset progress">
+      <li class="done"></li><li class="done"></li><li class="current"></li>
+    </ol>
+  </form>
+</section>

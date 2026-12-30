@@ -1,25 +1,23 @@
-<section class="dashboard-page moody-section">
+<section class="dashboard-page container">
   <div class="dashboard-header">
-    <span class="dashboard-chip">Admin</span>
-    <h1 class="dashboard-title">Tableau de bord</h1>
+    <span class="moody-eyebrow">Admin</span>
+    <h1 class="dashboard-title">Tableau de <span class="text-gradient">bord</span></h1>
     <p class="dashboard-subtitle">Vue synthétique des performances et accès rapides au panel d'administration.</p>
   </div>
 
   <div class="dashboard-grid">
-    <article *ngFor="let item of adminlinks" class="stat-card moody-card">
-      <div class="stat-accent" [style.background]="item.cardColor"></div>
+    <article *ngFor="let item of adminlinks; let i = index" class="stat-card" [style.--i]="i" [style.--card]="item.cardColor">
       <div class="stat-top">
-        <div class="stat-meta">
-          <span class="stat-number">{{ item.number }}</span>
-          <span class="stat-label">{{ item.about }}</span>
-        </div>
         <div class="stat-icon" [style.background]="item.cardColor">
           <i [class]="item.icon"></i>
         </div>
+        <button class="stat-link" (click)="redirectTo(item.link)" aria-label="Voir plus">
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
       </div>
-      <button class="moody-btn moody-btn-primary stat-cta" (click)="redirectTo(item.link)">
-        Voir plus <i class="fa-solid fa-arrow-right"></i>
-      </button>
+      <span class="stat-number">{{ item.number }}</span>
+      <span class="stat-label">{{ item.about }}</span>
+      <div class="stat-bar"><span [style.background]="item.cardColor"></span></div>
     </article>
   </div>
 </section>

@@ -1,11 +1,12 @@
 import { NgFor, NgIf } from '@angular/common';
+import { RevealDirective } from '../reveal.directive';
 import { Component, OnInit } from '@angular/core';
 import { PROFILService } from '../services/profil.service';
 
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [NgFor, NgIf],
+  imports: [NgFor, NgIf, RevealDirective],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.css'
 })

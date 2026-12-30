@@ -1,28 +1,48 @@
-<app-header-banner></app-header-banner>
-
-<div id="trending" class="container-fluid" style="padding: 20px;">
-    <div class="container-fluid text-center pt-3 text-light" style="background-color: #121212;padding-bottom: 50px;">
-        <!-- Component title-->
-        <h5 class="h2 title  p-4">Hear what’s Trending for free in Moody community</h5>
-
-        <!--  First song list of the componenet -->
-        <div class="row">
-            <div id="song" *ngFor="let item of songList1;let i = index" class="col-md-3 col-xl-2 col-6 mt-4">
-                    <div  class="card" (click)="navigateWithAuthGuard(item)" (mouseenter)="MouseHover(item)" (mouseleave)="MouseLeave(i)">
-                        <img [src]="item.img" alt="song">
-                        <div class="card-body ">
-                          <h5 class="card-title">{{item.title}}</h5>
-                          <p class="card-text truncate-multiline">{{item.artist}}</p>
-                        </div>
-                        <span [id]="item.id"><i id="play" class="fa-solid fa-play"></i></span>
-                    </div>                 
-            </div>
-        </div>
-
+<section class="playlist-hero">
+  <div class="playlist-hero-bg" aria-hidden="true">
+    <img [src]="songList1[0]?.img || 'assets/CoversSrc/PinkandWhite.jpg'" alt="">
+  </div>
+  <div class="container playlist-hero-inner">
+    <div class="playlist-cover" aria-hidden="true">
+      <img *ngFor="let item of songList1.slice(0, 4)" [src]="item.img" alt="">
+      <div class="playlist-cover-fallback" *ngIf="!songList1.length"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
     </div>
-</div>
+    <div class="playlist-meta">
+      <span class="moody-eyebrow">Generated for you</span>
+      <h1 class="playlist-title">Your <span class="text-gradient">Moody</span> mix</h1>
+      <div class="playlist-filters">
+        <span class="filter-chip" *ngFor="let filter of filters">{{ filter }}</span>
+        <span class="filter-chip muted" *ngIf="!filters.length">All moods</span>
+      </div>
+      <p class="playlist-count">{{ songList1.length }} {{ songList1.length === 1 ? 'song' : 'songs' }} · picked just now</p>
+      <a class="moody-btn moody-btn-secondary moody-btn-sm" routerLink="/" fragment="moods">
+        <i class="fa-solid fa-rotate"></i> Build another
+      </a>
+    </div>
+  </div>
+</section>
 
+<section class="page-section pt-4">
+  <div class="container">
+    <div class="song-grid" *ngIf="songList1.length; else noSongs">
+      <div *ngFor="let item of songList1; let i = index" class="card song-card" [style.--i]="i"
+        (click)="navigateWithAuthGuard(item)" (mouseenter)="MouseHover(item)" (mouseleave)="MouseLeave(i)">
+        <div class="song-cover-wrap">
+          <img [src]="item.img" [alt]="item.title" width="160" height="160" loading="lazy">
+          <span class="play-btn" [id]="item.id"><i class="fa-solid fa-play"></i></span>
+        </div>
+        <h5 class="song-title">{{item.title}}</h5>
+        <p class="song-artist">{{item.artist}}</p>
+      </div>
+    </div>
 
-
+    <ng-template #noSongs>
+      <p class="empty-state">
+        <i class="fa-solid fa-music"></i>
+        No songs match this combination yet. Try skipping a step or picking another mood.
+      </p>
+    </ng-template>
+  </div>
+</section>
 
 <app-trending-list></app-trending-list>

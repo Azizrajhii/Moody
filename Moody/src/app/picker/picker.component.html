@@ -1,0 +1,38 @@
+<section id="moods" class="picker page-section">
+  <div class="container">
+    <ol class="picker-steps" appReveal>
+      <li *ngFor="let label of steps; let i = index" [class.done]="i + 1 < step" [class.current]="i + 1 === step">
+        <span class="step-dot">
+          <i *ngIf="i + 1 < step; else stepNumber" class="fa-solid fa-check"></i>
+          <ng-template #stepNumber>{{ i + 1 }}</ng-template>
+        </span>
+        <span class="step-label">{{ label }}</span>
+      </li>
+    </ol>
+
+    <div class="section-header text-center" appReveal [revealDelay]="80">
+      <span class="moody-eyebrow">{{ eyebrow }}</span>
+      <h2 class="moody-section-title">{{ title }}</h2>
+      <p class="moody-section-subtitle">{{ subtitle }}</p>
+    </div>
+
+    <div class="picker-grid" [class.picker-grid-4]="items.length === 4">
+      <a *ngFor="let item of items; let i = index" class="picker-tile" [routerLink]="nextLink" (click)="pick(item)"
+        [ngStyle]="{'--tile-color': item.background_color, '--i': i}">
+        <span class="tile-icon"><i [class]="item.icon"></i></span>
+        <h3 class="tile-title">{{ item.title | titlecase }}</h3>
+        <span class="tile-cta">Pick <i class="fa-solid fa-arrow-right"></i></span>
+        <img [src]="item.path" [alt]="item.title" class="tile-art" width="130" height="130" loading="lazy">
+      </a>
+    </div>
+
+    <div class="picker-actions" appReveal>
+      <a class="moody-btn moody-btn-ghost" [routerLink]="nextLink">
+        Skip this step <i class="fa-solid fa-forward"></i>
+      </a>
+      <a class="moody-btn moody-btn-primary" routerLink="/generated-songs">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate playlist
+      </a>
+    </div>
+  </div>
+</section>

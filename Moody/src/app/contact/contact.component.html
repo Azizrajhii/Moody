@@ -1,48 +1,61 @@
+<section class="contact-page">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <span class="moody-eyebrow">Contact us</span>
+      <h1 class="contact-title">Let's talk <span class="text-gradient">music</span></h1>
+      <p class="contact-lead">Questions, feedback or a partnership idea? Drop us a line and the Moody team will get back to you.</p>
 
-<form (ngSubmit)="SendM()" [formGroup]="ContactF">
-    <div class="container-fluid">
-        <div class="row">
-
-            <!-- title-->
-            <div class="col-12 mt-5">
-                <h1>CONTACT US</h1>
-            </div>
-
-            <!-- -->
-            <div class="col-12 mt-4">
-                <div class="input-group mt-2">
-                    <span>username</span><br>
-                    <input type="text" placeholder="Enter your username" formControlName="username" id="username" name="username">
-                    <small *ngIf="ContactF?.get('username')?.errors?.['required']">username is required</small>
-                </div>
-
-                <div class="input-group mt-2">
-                    <span>Email</span><br>
-                    <input type="text" placeholder="Enter your email" formControlName="email" id="email" name="email">
-                    <small *ngIf="ContactF?.get('email')?.errors?.['required']">Email is required</small>
-                </div>
-
-                <div class="input-group mt-2">
-                    <span>Subject</span><br>
-                    <input type="text" placeholder="Enter your Subject" formControlName="subject" id="subject" name="subject">
-                    <small *ngIf="ContactF?.get('subject')?.errors?.['required']">Subject is required</small>
-                </div>
-                <div class="input-group mt-2">
-                    <span>Message</span><br>
-                    <textarea name="message" id="" cols="30" rows="4" placeholder="Right Your message ...." formControlName="message"></textarea>
-                    <!--<small *ngIf="ContactF?.get('subject')?.errors?.['required']">Subject is required</small>-->
-                </div>
-
-                
-
-                <!-- send button-->
-                <div class="col-12 mt-4">
-                    <div class="validate">
-                        <button type="submit" class="send">Send</button><br><br>
-                    </div>
-                </div>
-                
-            </div>
-        </div>
+      <ul class="contact-points">
+        <li>
+          <span><i class="fa-regular fa-clock"></i></span>
+          <div><strong>Fast replies</strong><p>We usually answer within 24 hours.</p></div>
+        </li>
+        <li>
+          <span><i class="fa-solid fa-microphone-lines"></i></span>
+          <div><strong>Artists welcome</strong><p>Need help with an upload? Tell us about it.</p></div>
+        </li>
+        <li>
+          <span><i class="fa-solid fa-bug"></i></span>
+          <div><strong>Found a bug?</strong><p>Describe what happened and we'll fix it.</p></div>
+        </li>
+      </ul>
     </div>
-</form>
+
+    <form (ngSubmit)="SendM()" [formGroup]="ContactF" class="form-card wide">
+      <div class="form-row">
+        <div class="field">
+          <label for="username">Username</label>
+          <div class="field-control">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" placeholder="Your username" formControlName="username" id="username" name="username">
+          </div>
+          <small *ngIf="ContactF.get('username')?.errors?.['required'] && ContactF.get('username')?.touched">Username is required</small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <div class="field-control">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="text" placeholder="you@example.com" formControlName="email" id="email" name="email">
+          </div>
+          <small *ngIf="ContactF.get('email')?.errors?.['required'] && ContactF.get('email')?.touched">Email is required</small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="subject">Subject</label>
+        <input type="text" placeholder="What is it about?" formControlName="subject" id="subject" name="subject">
+        <small *ngIf="ContactF.get('subject')?.errors?.['required'] && ContactF.get('subject')?.touched">Subject is required</small>
+      </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea name="message" id="message" rows="5" placeholder="Write your message..." formControlName="message"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="moody-btn moody-btn-primary moody-btn-block">Send message <i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </form>
+  </div>
+</section>

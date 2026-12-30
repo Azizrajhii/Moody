@@ -1,72 +1,78 @@
 import { Component } from '@angular/core';
 import { HeaderBannerComponent } from "../header-banner/header-banner.component";
 import { TrendingListComponent } from '../trending-list/trending-list.component';
-import { RouterLink } from '@angular/router';
 import { GeneratedsongsService } from '../services/generatedsongs.service';
-import { NgFor, NgStyle } from '@angular/common';
+import { PickerComponent, PickerItem } from '../picker/picker.component';
 
 @Component({
   selector: 'app-activity-list',
   standalone: true,
-  imports: [HeaderBannerComponent,TrendingListComponent,RouterLink,NgFor,NgStyle],
+  imports: [HeaderBannerComponent, TrendingListComponent, PickerComponent],
   templateUrl: './activity-list.component.html',
   styleUrl: './activity-list.component.css'
 })
 export class ActivityListComponent {
-  activityListTypes=[
-    {
-        title:"STUDYING",
-        path:"../../assets/img/image1.JPG",
-        background_color:"#006450"
-    },
-    {
-        title:"DNACING",
-        path:"../../assets/img/image2.jpg",
-        background_color:"#1E3264"
-    },
-    {
-        title:"TRAINING",
-        path:"../../assets/img/image3.JPG",
-        background_color:"#8400E7"
-    },
-    {
-        title:"DRIVING",
-        path:"../../assets/img/image4.JPG",
-        background_color:"#D84000"
-    },
-    {
-        title:"WALKING",
-        path:"../../assets/img/image5.JPG",
-        background_color:"#E1118C"
-    },
-    {
-        title:"CHILLING",
-        path:"../../assets/img/image6.JPG",
-        background_color:"#0D73EC"
-    },
-    {
-        title:"PLAYING",
-        path:"../../assets/img/image6.JPG",
-        background_color:"#2D46B9"
-    },
-    {
-        title:"READING",
-        path:"../../assets/img/image8.JPG",
-        background_color:"#503750"
-    },
-    {
-        title:"PAINTING",
-        path:"../../assets/img/image9.JPG",
-        background_color:"#E8115B"
-    }
-]
-
+  activityListTypes: PickerItem[] = [
+      {
+          title:"STUDYING",
+          path:"assets/img/header-banner.png",
+          background_color:"#0ca678",
+          icon:"fa-solid fa-graduation-cap"
+      },
+      {
+          title:"DANCING",
+          path:"assets/img/image5.JPG",
+          background_color:"#e64980",
+          icon:"fa-solid fa-compact-disc"
+      },
+      {
+          title:"TRAINING",
+          path:"assets/img/ala.jpeg",
+          background_color:"#e03131",
+          icon:"fa-solid fa-dumbbell"
+      },
+      {
+          title:"DRIVING",
+          path:"assets/img/image2.jpg",
+          background_color:"#1c7ed6",
+          icon:"fa-solid fa-car-side"
+      },
+      {
+          title:"WALKING",
+          path:"assets/img/image9.JPG",
+          background_color:"#f59f00",
+          icon:"fa-solid fa-person-walking"
+      },
+      {
+          title:"CHILLING",
+          path:"assets/ProfileImages/billieeilish.jpg",
+          background_color:"#7048e8",
+          icon:"fa-solid fa-couch"
+      },
+      {
+          title:"PLAYING",
+          path:"assets/CoversSrc/ShutDown.jpg",
+          background_color:"#f76707",
+          icon:"fa-solid fa-gamepad"
+      },
+      {
+          title:"READING",
+          path:"assets/img/image6.JPG",
+          background_color:"#c2255c",
+          icon:"fa-solid fa-book-open"
+      },
+      {
+          title:"PAINTING",
+          path:"assets/CoversSrc/Locket.jpeg",
+          background_color:"#9c36b5",
+          icon:"fa-solid fa-palette"
+      }
+  ]
 
 constructor(public activityList:GeneratedsongsService){
 }
 setType(choice:string){
     this.activityList.collectingSongType("activity",choice);
-    console.log(this.activityList.songType[0])
 }
 
 }

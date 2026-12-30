@@ -1,22 +1,62 @@
 <footer class="moody-footer">
+  <div class="footer-cta container">
+    <div class="cta-card">
+      <div class="cta-art" aria-hidden="true">
+        <img src="assets/CoversSrc/Starboy.png" alt="">
+        <img src="assets/CoversSrc/HappierThanEver.webp" alt="">
+        <img src="assets/CoversSrc/PinkVenom.jpg" alt="">
+      </div>
+      <div class="cta-copy">
+        <h2>Got a track the world needs to hear?</h2>
+        <p>Upload your music, grow your fanbase and land in thousands of Moody mixes.</p>
+      </div>
+      <a class="moody-btn moody-btn-primary" routerLink="/artist-place">
+        <i class="fa-solid fa-microphone-lines"></i> Become an artist
+      </a>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="footer-top">
-      <p class="footer-copy">&copy; {{ currentYear }} Moody. All rights reserved.</p>
-      <nav class="footer-nav">
-        <a routerLink="/avis">Avis</a>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a routerLink="/" class="footer-logo-link">
+          <img src="assets/img/sol-key.png" alt="" class="footer-logo" width="36" height="36" loading="lazy">
+          <span>MOODY</span>
+        </a>
+        <p>Music for every mood. Tell us how you feel and we'll handle the soundtrack.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/heni.jbeli.311" target="_blank" rel="noopener" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col">
+        <h6>Discover</h6>
+        <a routerLink="/" fragment="moods">Moods</a>
+        <a routerLink="/" fragment="trending">Trending</a>
+        <a routerLink="/likedsongs">Liked songs</a>
+      </nav>
+
+      <nav class="footer-col">
+        <h6>Artists</h6>
+        <a routerLink="/artist-place">For artists</a>
+        <a routerLink="/upload-form">Upload a track</a>
+        <a routerLink="/profile">Your profile</a>
+      </nav>
+
+      <nav class="footer-col">
+        <h6>Moody</h6>
+        <a routerLink="/avis">Reviews</a>
         <a routerLink="/contact">Contact</a>
       </nav>
-      <div class="footer-social">
-        <a href="https://www.facebook.com/heni.jbeli.311" target="_blank" rel="noopener" aria-label="Facebook">
-          <i class="fa-brands fa-facebook"></i>
-        </a>
-        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
-      </div>
     </div>
+
     <div class="footer-bottom">
-      <span>Made with <i class="fa-solid fa-heart"></i> by Heni, Houssem & Aziz</span>
-      <img src="assets/img/sol-key.png" alt="" class="footer-logo" width="32" height="32" loading="lazy">
+      <p>&copy; {{ currentYear }} Moody. All rights reserved.</p>
+      <span>Made with <i class="fa-solid fa-heart"></i> by Heni, Houssem &amp; Aziz</span>
     </div>
   </div>
 </footer>

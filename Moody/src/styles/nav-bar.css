@@ -1,0 +1,270 @@
+.moody-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  min-height: var(--moody-nav-height);
+  padding: 0.75rem 0;
+  background: linear-gradient(180deg, rgba(7, 6, 11, 0.75), rgba(7, 6, 11, 0));
+  border-bottom: 1px solid transparent;
+  transition: background 0.4s ease, border-color 0.4s ease, padding 0.4s ease, backdrop-filter 0.4s ease;
+  animation: nav-in 0.8s var(--moody-ease) both;
+}
+
+.moody-nav.scrolled {
+  padding: 0.4rem 0;
+  background: rgba(10, 8, 16, 0.72);
+  border-bottom-color: var(--moody-border);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+.moody-nav-inner {
+  display: flex;
+  align-items: center;
+}
+
+/* Logo */
+.moody-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: 2rem;
+}
+
+.moody-logo-mark {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(255, 61, 127, 0.55));
+  transition: transform 0.6s var(--moody-ease);
+}
+
+.moody-logo:hover .moody-logo-mark {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+.moody-logo-text {
+  font-family: var(--moody-font-display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: 0.08em;
+  background: var(--moody-gradient);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: moody-gradient-pan 8s ease infinite;
+}
+
+/* Links */
+.moody-nav-links {
+  gap: 0.35rem;
+}
+
+.moody-nav-links .nav-link {
+  position: relative;
+  color: var(--moody-text-muted);
+  font-weight: 600;
+  font-size: 0.93rem;
+  padding: 0.5rem 0.95rem !important;
+  border-radius: var(--moody-radius-pill);
+  transition: color var(--moody-transition), background var(--moody-transition);
+}
+
+.moody-nav-links .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 18px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--moody-gradient);
+  transform: translateX(-50%) scaleX(0);
+  transition: transform 0.35s var(--moody-ease);
+}
+
+.moody-nav-links .nav-link:hover {
+  color: var(--moody-text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.moody-nav-links .nav-link.active {
+  color: var(--moody-text);
+}
+
+.moody-nav-links .nav-link:hover::after,
+.moody-nav-links .nav-link.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* Auth */
+.moody-nav-auth {
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.moody-link-muted {
+  color: var(--moody-text-muted) !important;
+  font-weight: 600;
+  transition: color var(--moody-transition);
+}
+
+.moody-link-muted:hover {
+  color: var(--moody-text) !important;
+}
+
+.moody-btn-login {
+  padding: 0.65rem 1.4rem;
+}
+
+/* User menu */
+.moody-user-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.3rem;
+  border-radius: var(--moody-radius-pill);
+  border: 1px solid var(--moody-border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--moody-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background var(--moody-transition), border-color var(--moody-transition);
+}
+
+.moody-user-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 61, 127, 0.5);
+}
+
+.moody-user-btn::after {
+  display: none;
+}
+
+.moody-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 2px;
+  background: var(--moody-gradient);
+}
+
+.moody-chevron {
+  font-size: 0.7rem;
+  color: var(--moody-text-muted);
+  transition: transform var(--moody-transition);
+}
+
+.moody-user-btn[aria-expanded="true"] .moody-chevron {
+  transform: rotate(180deg);
+}
+
+.moody-dropdown {
+  min-width: 220px;
+  margin-top: 0.6rem !important;
+  padding: 0.5rem;
+  border-radius: var(--moody-radius-md);
+  border: 1px solid var(--moody-border-strong);
+  background: rgba(22, 18, 34, 0.96);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--moody-shadow-lg);
+  animation: dropdown-in 0.25s var(--moody-ease);
+}
+
+.moody-dropdown .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  color: var(--moody-text-muted);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: background var(--moody-transition), color var(--moody-transition), padding var(--moody-transition);
+}
+
+.moody-dropdown .dropdown-item i {
+  width: 16px;
+  color: var(--moody-pink);
+}
+
+.moody-dropdown .dropdown-item:hover {
+  background: rgba(255, 61, 127, 0.1);
+  color: var(--moody-text);
+  padding-left: 1.05rem;
+}
+
+.moody-dropdown .dropdown-divider {
+  border-color: var(--moody-border);
+}
+
+.moody-logout,
+.moody-logout i {
+  color: #ff7a95 !important;
+}
+
+/* Animated hamburger */
+.moody-toggler {
+  border: none;
+  padding: 0.5rem;
+  flex-direction: column;
+  gap: 5px;
+  margin-left: auto;
+  box-shadow: none !important;
+}
+
+.moody-toggler span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--moody-text);
+  transition: transform var(--moody-transition), opacity var(--moody-transition);
+}
+
+.moody-toggler[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.moody-toggler[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.moody-toggler[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@keyframes nav-in {
+  from { opacity: 0; transform: translateY(-100%); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 991.98px) {
+  .moody-toggler {
+    display: flex;
+  }
+
+  .moody-nav .navbar-collapse {
+    margin-top: 0.75rem;
+    padding: 1rem;
+    border-radius: var(--moody-radius-md);
+    border: 1px solid var(--moody-border);
+    background: rgba(13, 11, 20, 0.96);
+    backdrop-filter: blur(16px);
+  }
+
+  .moody-nav-auth {
+    flex-direction: row;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--moody-border);
+  }
+}

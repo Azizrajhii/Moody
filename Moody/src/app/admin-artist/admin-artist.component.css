@@ -1,20 +1,103 @@
-.container{
-    background: #121212;
+.admin-page {
+  padding: calc(var(--moody-nav-height) + 4rem) 0.75rem 4rem;
 }
-td,th{
-    vertical-align: middle;
+
+.admin-header {
+  margin-bottom: 2rem;
+  animation: moody-fade-up 0.8s var(--moody-ease) both;
 }
-.update,.delete{
-    padding: 10px 30px;
-    border: none;
-    border-radius: 50px;
-    background-color: #FFD700;
-    color: black;
-    font-weight: 600;
+
+.admin-title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  margin: 1.1rem 0 0.4rem;
 }
-@media  (max-width: 1024px) {
-    .update,.delete{
-        padding:1px 6px;
-        font-weight: 500;
-    }
-  }
+
+.admin-subtitle {
+  color: var(--moody-text-muted);
+  margin: 0;
+}
+
+.admin-table-wrap {
+  border-radius: var(--moody-radius-lg);
+  border: 1px solid var(--moody-border);
+  background: var(--moody-surface);
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--moody-text);
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.85rem 1.25rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--moody-border);
+}
+
+.admin-table thead th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--moody-text-subtle);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.admin-table tbody tr {
+  transition: background var(--moody-transition);
+  animation: moody-fade-up 0.6s var(--moody-ease) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+.admin-table tbody tr:hover {
+  background: rgba(255, 61, 127, 0.05);
+}
+
+.admin-table tbody tr:last-child th,
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tbody th {
+  color: var(--moody-text-subtle);
+  font-weight: 600;
+  width: 60px;
+}
+
+.song-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.song-cell img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+.song-name {
+  font-weight: 600;
+}
+
+.admin-input {
+  max-width: 280px;
+  padding: 0.5rem 0.8rem;
+}
+
+.date-cell {
+  color: var(--moody-text-muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.row-actions {
+  display: inline-flex;
+  gap: 0.5rem;
+}
