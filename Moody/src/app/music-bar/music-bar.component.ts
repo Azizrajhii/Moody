@@ -59,7 +59,8 @@ export class MusicBarComponent implements OnInit, OnDestroy {
           }
           this.hasActiveSong = true;
           if (!this.audio) this.audio = new Audio(this.currentSong.path);
-          if (this.currentSong.id == song.id) {
+          // Same track again = toggle play/pause (ids restart at 0 for every playlist, so compare the file too)
+          if (this.currentSong.id == song.id && this.currentSong.path == song.path && this.audio.src) {
             if (this.audio.paused) this.audio.play();
             else this.audio.pause();
             this.musicPlayerService.setIsPaused(this.audio.paused)
