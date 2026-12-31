@@ -37,7 +37,11 @@
     </div>
 
     <ng-template #noSongs>
-      <p class="empty-state">
+      <p class="empty-state" *ngIf="loading">
+        <i class="fa-solid fa-compact-disc fa-spin"></i>
+        Building your playlist…
+      </p>
+      <p class="empty-state" *ngIf="!loading">
         <i class="fa-solid fa-music"></i>
         No songs match this combination yet. Try skipping a step or picking another mood.
       </p>

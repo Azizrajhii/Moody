@@ -25,6 +25,7 @@ export class GeneratedSongsComponent implements OnInit, OnDestroy {
   //songs list 
   TestList:any[]=[];
   songList1: any[] = [];
+  loading = true;
   //explore button
   explore = "Explore more";
   showDiv = false;
@@ -99,8 +100,9 @@ export class GeneratedSongsComponent implements OnInit, OnDestroy {
         });
         
         this.songList1 = JSON.parse(JSON.stringify(this.TestList));
+        this.loading = false;
       },
-      error: (error: any) => console.error('Error retrieving the songs:', error)
+      error: (error: any) => { this.loading = false; console.error('Error retrieving the songs:', error); }
     });
   }
 
